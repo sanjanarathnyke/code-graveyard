@@ -4,6 +4,7 @@ import { FloatingGhosts } from "@/components/FloatingGhosts";
 import { GothicAudioPlayer } from "@/components/GothicAudioPlayer";
 import { GraveyardBackground } from "@/components/GraveyardBackground";
 import { MotionProvider } from "@/components/MotionProvider";
+import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
 const pirataOne = Pirata_One({
@@ -58,7 +59,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <FloatingGhosts />
         <MotionProvider>
           <GothicAudioPlayer />
-          {children}
+          <div className="flex flex-1 flex-col">{children}</div>
+          <SiteFooter />
         </MotionProvider>
       </body>
     </html>
