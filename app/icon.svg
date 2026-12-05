@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="bg-glow" cx="0.72" cy="0.24" r="0.72">
+      <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.75" />
+      <stop offset="55%" stop-color="#1d143b" />
+      <stop offset="100%" stop-color="#0f0a21" />
+    </radialGradient>
+    <linearGradient id="stone-slab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6c5ea0" />
+      <stop offset="55%" stop-color="#43386b" />
+      <stop offset="100%" stop-color="#271f47" />
+    </linearGradient>
+    <linearGradient id="stone-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#191330" />
+      <stop offset="100%" stop-color="#251d47" />
+    </linearGradient>
+  </defs>
+
+  <!-- Midnight violet badge background -->
+  <rect width="64" height="64" rx="14" fill="url(#bg-glow)" />
+
+  <!-- Glowing harvest full moon peeking top-right -->
+  <circle cx="49" cy="15" r="8.5" fill="#fff1b8" opacity="0.95" />
+
+  <!-- Stepped-shoulder tombstone silhouette -->
+  <path
+    d="M32 9 C40 9 44 15 45 21 C49 22 52 24 53 28 L50 53 L14 53 L11 28 C12 24 15 22 19 21 C20 15 24 9 32 9 Z"
+    fill="url(#stone-slab)"
+    stroke="#a898e0"
+    stroke-opacity="0.55"
+    stroke-width="1.5"
+  />
+
+  <!-- Recessed inner stone face -->
+  <path
+    d="M32 14 C37.5 14 40.5 18.5 41.5 24 C45 25 47.5 26.5 48 29.5 L45.5 50 L18.5 50 L16 29.5 C16.5 26.5 19 25 22.5 24 C23.5 18.5 26.5 14 32 14 Z"
+    fill="url(#stone-face)"
+  />
+
+  <!-- Bold carved moonlit-gold cross -->
+  <path
+    d="M29.5 19 H34.5 V27.5 H42 V32.5 H34.5 V44 H29.5 V32.5 H22 V27.5 H29.5 Z"
+    fill="#fff1b8"
+  />
+
+  <!-- Chunky stone base plinth with glowing violet trim -->
+  <path
+    d="M11 52 L53 52 L56 58 L8 58 Z"
+    fill="#140e29"
+    stroke="#6d5aa6"
+    stroke-width="1.4"
+    stroke-linejoin="round"
+  />
+  <line
+    x1="13"
+    y1="52.5"
+    x2="51"
+    y2="52.5"
+    stroke="#c084fc"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  />
+</svg>
