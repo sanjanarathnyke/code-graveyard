@@ -227,51 +227,6 @@ export function GothicAudioPlayer() {
           />
         )}
 
-        {/* Mini horned demonic skull sigil */}
-        <span className="relative flex h-5 w-5 items-center justify-center">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 28 24"
-            fill="none"
-            className="h-5 w-5"
-          >
-            {/* Curved horns */}
-            <path
-              d="M7 10 C3 8 2 4 4 2 C5 5 7 6.5 10 7"
-              stroke={isEnabled ? "#c084fc" : "#7c72a0"}
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-            <path
-              d="M21 10 C25 8 26 4 24 2 C23 5 21 6.5 18 7"
-              stroke={isEnabled ? "#c084fc" : "#7c72a0"}
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-            {/* Skull */}
-            <path
-              d="M14 5 C9.2 5 7 8.8 7 13 C7 15.6 8.3 17.6 10 18.8 L10.5 22 H17.5 L18 18.8 C19.7 17.6 21 15.6 21 13 C21 8.8 18.8 5 14 5 Z"
-              fill="#150f2c"
-              stroke={isEnabled ? "#fff1b8" : "#7c72a0"}
-              strokeOpacity={isEnabled ? 0.9 : 0.7}
-              strokeWidth="1.3"
-            />
-            {/* Glowing arcane violet eyes when active, hollow dark when silenced */}
-            <circle
-              cx="11.4"
-              cy="12.8"
-              r="1.4"
-              fill={isEnabled ? "#d8b4fe" : "#3a2d63"}
-            />
-            <circle
-              cx="16.6"
-              cy="12.8"
-              r="1.4"
-              fill={isEnabled ? "#d8b4fe" : "#3a2d63"}
-            />
-          </svg>
-        </span>
-
         {/* Arcane violet equalizer bars */}
         <span
           aria-hidden="true"

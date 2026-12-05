@@ -244,7 +244,7 @@ async function GraveyardContent({
               </a>
             </div>
 
-            <p className="mt-2 max-w-2xl font-gothic-body text-base italic leading-relaxed text-foreground/85 sm:text-lg">
+            <p className="mt-2 max-w-2xl font-heading text-xs tracking-wider leading-relaxed text-foreground/90 sm:text-sm">
               &ldquo;{keeperInscription}&rdquo;
             </p>
 
