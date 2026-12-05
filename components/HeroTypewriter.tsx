@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const LINE_ONE = "Here lie the side projects we swore we'd ship next weekend.";
+const LINE_ONE = "Where midnight prototypes rest beneath the violet moon.";
 const LINE_TWO =
   "Just type any GitHub username — we've set the @ for you — or paste a GitHub profile or repo URL.";
 const TOTAL_LENGTH = LINE_ONE.length + LINE_TWO.length;

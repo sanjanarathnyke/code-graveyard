@@ -2,7 +2,7 @@
 
 # 🪦 Code Graveyard
 
-**Here lie the side projects we swore we'd ship next weekend.**
+**Where midnight prototypes rest beneath the violet moon.**
 
 A playful, gothic, shareable web app that turns any developer's abandoned public GitHub repositories into a moonlit graveyard of carved tombstones.
 
