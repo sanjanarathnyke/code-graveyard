@@ -1,18 +1,12 @@
 "use client";
 
 import { motion } from "motion/react";
+import { buildCryptChronicle } from "@/lib/crypt-chronicle";
 import type { GitHubRepo, GitHubRepoInsights } from "@/lib/github";
 
 interface CryptRelicsSectionProps {
   repo: GitHubRepo;
   insights: GitHubRepoInsights;
-}
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  const kb = bytes / 1024;
-  if (kb < 1024) return `${kb.toFixed(1).replace(/\.0$/, "")} KB`;
-  return `${(kb / 1024).toFixed(1).replace(/\.0$/, "")} MB`;
 }
 
 function formatRepoSizeKb(kb?: number): string {
@@ -33,45 +27,18 @@ function formatShortDate(iso: string | null): string {
   }).format(new Date(ms));
 }
 
-function inferRelicKind(name: string, type: string): string {
-  if (type === "dir") return "Chamber";
-  const lower = name.toLowerCase();
-  if (lower.startsWith("readme")) return "Scroll";
-  if (lower.includes("license")) return "Pact";
-  if (
-    lower.endsWith(".json") ||
-    lower.endsWith(".yml") ||
-    lower.endsWith(".yaml") ||
-    lower.endsWith(".toml") ||
-    lower.startsWith(".")
-  ) {
-    return "Rune";
-  }
-  if (
-    lower.endsWith(".md") ||
-    lower.endsWith(".mdx") ||
-    lower.endsWith(".txt")
-  ) {
-    return "Tome";
-  }
-  return "Relic";
-}
-
 export function CryptRelicsSection({
   repo,
   insights,
 }: CryptRelicsSectionProps) {
-  const hasAnything =
-    insights.files.length > 0 ||
-    insights.languages.length > 0 ||
-    insights.recentCommits.length > 0;
+  const chronicle = buildCryptChronicle(repo, insights);
 
   return (
     <motion.section
       initial={{ opacity: 0, y: 28 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 120, damping: 16, delay: 0.14 }}
-      aria-label="Inside the Tomb — Project Relics"
+      aria-label="Inside the Tomb — Project Chronicle"
       className="relative overflow-hidden rounded-2xl border border-red-900/50 bg-[#0d1118]/95 p-6 shadow-[0_22px_55px_rgba(0,0,0,0.75),0_0_45px_rgba(153,27,27,0.16)] backdrop-blur-md sm:p-8"
     >
       {/* Demonic ember aura + smoky inner glow */}
@@ -120,7 +87,6 @@ export function CryptRelicsSection({
               fill="none"
               className="h-11 w-12 text-red-400/90 drop-shadow-[0_0_12px_rgba(220,38,38,0.45)]"
             >
-              {/* Curved demonic horns */}
               <path
                 d="M18 22 C8 16 4 8 8 3 C10 10 15 14 23 15"
                 stroke="#d64545"
@@ -133,7 +99,6 @@ export function CryptRelicsSection({
                 strokeWidth="2.4"
                 strokeLinecap="round"
               />
-              {/* Spectral skull cranium */}
               <path
                 d="M32 10 C20 10 14 19 14 29 C14 35 17 40 21 43 L22 50 H42 L43 43 C47 40 50 35 50 29 C50 19 44 10 32 10 Z"
                 fill="#151b23"
@@ -141,12 +106,10 @@ export function CryptRelicsSection({
                 strokeOpacity="0.65"
                 strokeWidth="1.7"
               />
-              {/* Glowing crimson eye sockets */}
               <ellipse cx="25" cy="29" rx="4.2" ry="5" fill="#07090d" />
               <ellipse cx="39" cy="29" rx="4.2" ry="5" fill="#07090d" />
               <circle cx="25" cy="29" r="1.7" fill="#ef4444" />
               <circle cx="39" cy="29" r="1.7" fill="#ef4444" />
-              {/* Nasal cavity + teeth slits */}
               <path d="M32 34 L29.5 39 H34.5 Z" fill="#07090d" />
               <path
                 d="M26 45 V50 M30 45 V50 M34 45 V50 M38 45 V50"
@@ -161,12 +124,6 @@ export function CryptRelicsSection({
             Unearthed from the Crypt
           </h2>
 
-          <p className="mt-1.5 max-w-lg font-gothic-body text-base text-stone sm:text-lg">
-            Peer beneath the headstone at the cursed relics, dark alchemy, and
-            final whispers sealed inside{" "}
-            <span className="text-moon">{repo.name}</span>.
-          </p>
-
           {/* Compact crypt summary runes */}
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] tracking-wider uppercase">
             <span className="rounded-full border border-red-900/60 bg-red-950/30 px-3 py-1 text-red-200/90">
@@ -177,193 +134,133 @@ export function CryptRelicsSection({
             </span>
             <span className="rounded-full border border-stone-dark bg-background/70 px-3 py-1 text-moon/90">
               {insights.files.length}{" "}
-              {insights.files.length === 1 ? "Relic" : "Relics"} Found
+              {insights.files.length === 1 ? "Relic" : "Relics"} Sealed
             </span>
           </div>
         </header>
 
-        {!hasAnything ? (
-          <div className="rounded-xl border border-red-900/35 bg-background/60 px-6 py-8 text-center">
-            <p className="font-heading text-base text-moon">
-              An Empty Coffin
-            </p>
-            <p className="mt-1.5 font-gothic-body text-base text-stone">
-              No files, spells, or commits were ever sealed inside this crypt —
-              only an eerie echo in the mist.
-            </p>
+        {/* 1. Narrative Chronicle Statement: What the project is about & what files it uses */}
+        <div className="relative overflow-hidden rounded-xl border border-red-900/45 bg-background/65 p-5 sm:p-6">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-4 left-0 w-[3px] rounded-r-full bg-gradient-to-b from-red-700/80 via-moon/50 to-red-900/40"
+          />
+
+          <h3 className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.2em] text-red-300 uppercase sm:text-sm">
+            <span aria-hidden="true">⛧</span>
+            <span>Chronicle of the Tomb</span>
+          </h3>
+
+          <div className="mt-3.5 space-y-3.5 font-gothic-body text-base leading-relaxed text-foreground/90 sm:text-lg">
+            <p>{chronicle.aboutStatement}</p>
+            <p className="text-moon/85">{chronicle.filesStatement}</p>
           </div>
-        ) : (
-          <div className="space-y-7">
-            {/* 1. Dark Alchemy (Languages Breakdown) */}
-            {insights.languages.length > 0 && (
-              <div className="rounded-xl border border-stone-dark/80 bg-background/55 p-4 sm:p-5">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.2em] text-red-300 uppercase sm:text-sm">
-                    <span aria-hidden="true">⛧</span>
-                    <span>Dark Alchemy (Code Composition)</span>
-                  </h3>
-                  <span className="font-gothic-body text-xs text-stone">
-                    {insights.languages.length}{" "}
-                    {insights.languages.length === 1 ? "essence" : "essences"}
+
+          {chronicle.fileGroups.length > 0 && (
+            <dl className="mt-5 grid grid-cols-1 gap-2.5 border-t border-stone-dark/70 pt-4 sm:grid-cols-3">
+              {chronicle.fileGroups.map((group) => (
+                <div
+                  key={group.label}
+                  className="rounded-lg border border-stone-dark/70 bg-surface/65 px-3.5 py-2.5"
+                >
+                  <dt className="font-heading text-[10px] font-semibold tracking-[0.18em] text-red-300/90 uppercase">
+                    {group.label}
+                  </dt>
+                  <dd className="mt-1 font-gothic-body text-sm font-medium text-foreground/90 sm:text-base">
+                    {group.detail}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+
+        {/* 2. Dark Alchemy (Languages Breakdown) */}
+        {insights.languages.length > 0 && (
+          <div className="rounded-xl border border-stone-dark/80 bg-background/55 p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.2em] text-red-300 uppercase sm:text-sm">
+                <span aria-hidden="true">✦</span>
+                <span>Dark Alchemy (Code Composition)</span>
+              </h3>
+              <span className="font-gothic-body text-xs text-stone">
+                {insights.languages.length}{" "}
+                {insights.languages.length === 1 ? "essence" : "essences"}
+              </span>
+            </div>
+
+            <div className="mt-3.5 flex h-2.5 w-full overflow-hidden rounded-full border border-stone-dark/80 bg-[#090c10]">
+              {insights.languages.map((lang, idx) => {
+                const palette = [
+                  "bg-gradient-to-r from-red-700 to-red-500",
+                  "bg-gradient-to-r from-moon/90 to-amber-200/80",
+                  "bg-gradient-to-r from-moss to-emerald-600",
+                  "bg-gradient-to-r from-slate-400 to-slate-500",
+                  "bg-gradient-to-r from-rose-900 to-red-800",
+                  "bg-gradient-to-r from-stone to-stone-dark",
+                ];
+                return (
+                  <div
+                    key={lang.name}
+                    style={{ width: `${lang.percent}%` }}
+                    title={`${lang.name}: ${lang.percent}%`}
+                    className={`h-full ${palette[idx % palette.length]}`}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="mt-3 flex flex-wrap gap-2">
+              {insights.languages.map((lang) => (
+                <span
+                  key={lang.name}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-stone-dark/80 bg-surface/80 px-2.5 py-1 text-xs"
+                >
+                  <span className="font-semibold text-foreground">
+                    {lang.name}
                   </span>
-                </div>
+                  <span className="text-red-300/90">{lang.percent}%</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
 
-                {/* Stacked glowing alchemy bar */}
-                <div className="mt-3.5 flex h-2.5 w-full overflow-hidden rounded-full border border-stone-dark/80 bg-[#090c10]">
-                  {insights.languages.map((lang, idx) => {
-                    const palette = [
-                      "bg-gradient-to-r from-red-700 to-red-500",
-                      "bg-gradient-to-r from-moon/90 to-amber-200/80",
-                      "bg-gradient-to-r from-moss to-emerald-600",
-                      "bg-gradient-to-r from-slate-400 to-slate-500",
-                      "bg-gradient-to-r from-rose-900 to-red-800",
-                      "bg-gradient-to-r from-stone to-stone-dark",
-                    ];
-                    return (
-                      <div
-                        key={lang.name}
-                        style={{ width: `${lang.percent}%` }}
-                        title={`${lang.name}: ${lang.percent}%`}
-                        className={`h-full ${palette[idx % palette.length]}`}
-                      />
-                    );
-                  })}
-                </div>
+        {/* 3. Final Whispers Before Silence (Last Commits — non-clickable transcripts) */}
+        {insights.recentCommits.length > 0 && (
+          <div className="rounded-xl border border-stone-dark/80 bg-background/55 p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.2em] text-red-300 uppercase sm:text-sm">
+                <span aria-hidden="true">✦</span>
+                <span>Final Whispers Before Silence</span>
+              </h3>
+              <span className="font-gothic-body text-xs text-stone">
+                Last recorded commits
+              </span>
+            </div>
 
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {insights.languages.map((lang) => (
-                    <span
-                      key={lang.name}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-stone-dark/80 bg-surface/80 px-2.5 py-1 text-xs"
-                    >
-                      <span className="font-semibold text-foreground">
-                        {lang.name}
-                      </span>
-                      <span className="text-red-300/90">{lang.percent}%</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
+            <ul className="mt-3.5 space-y-2.5">
+              {insights.recentCommits.map((commit) => (
+                <li
+                  key={commit.sha}
+                  className="flex flex-col gap-1 rounded-xl border border-stone-dark/70 bg-surface/65 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-gothic-body text-base font-semibold italic text-foreground">
+                      &ldquo;{commit.message}&rdquo;
+                    </p>
+                    <p className="mt-0.5 font-gothic-body text-xs text-stone">
+                      Whispered by @{commit.author} ·{" "}
+                      {formatShortDate(commit.date)}
+                    </p>
+                  </div>
 
-            {/* 2. Final Whispers Before Silence (Last Commits) */}
-            {insights.recentCommits.length > 0 && (
-              <div className="rounded-xl border border-stone-dark/80 bg-background/55 p-4 sm:p-5">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.2em] text-red-300 uppercase sm:text-sm">
-                    <span aria-hidden="true">✦</span>
-                    <span>Final Whispers Before Silence</span>
-                  </h3>
-                  <span className="font-gothic-body text-xs text-stone">
-                    Last recorded commits
+                  <span className="shrink-0 self-start rounded border border-red-900/60 bg-red-950/35 px-2 py-0.5 font-gothic-body text-xs tracking-wider text-red-300 sm:self-center">
+                    #{commit.sha}
                   </span>
-                </div>
-
-                <ul className="mt-3.5 space-y-2.5">
-                  {insights.recentCommits.map((commit) => (
-                    <li key={commit.sha}>
-                      <a
-                        href={commit.html_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex flex-col gap-1 rounded-xl border border-stone-dark/70 bg-surface/65 px-3.5 py-2.5 transition-all hover:border-red-700/60 hover:bg-surface sm:flex-row sm:items-center sm:justify-between"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate font-gothic-body text-base font-semibold italic text-foreground group-hover:text-moon">
-                            &ldquo;{commit.message}&rdquo;
-                          </p>
-                          <p className="mt-0.5 font-gothic-body text-xs text-stone">
-                            Whispered by @{commit.author} ·{" "}
-                            {formatShortDate(commit.date)}
-                          </p>
-                        </div>
-
-                        <span className="shrink-0 self-start rounded border border-red-900/60 bg-red-950/35 px-2 py-0.5 font-gothic-body text-xs tracking-wider text-red-300 sm:self-center">
-                          #{commit.sha} ↗
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* 3. Buried Relics (Project Files & Chambers) */}
-            {insights.files.length > 0 && (
-              <div className="rounded-xl border border-stone-dark/80 bg-background/55 p-4 sm:p-5">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.2em] text-red-300 uppercase sm:text-sm">
-                    <span aria-hidden="true">🪦</span>
-                    <span>Buried Relics Inside the Tomb</span>
-                  </h3>
-                  <span className="font-gothic-body text-xs text-stone">
-                    Root files &amp; chambers
-                  </span>
-                </div>
-
-                <ul className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {insights.files.map((item) => {
-                    const isDir = item.type === "dir";
-                    const kind = inferRelicKind(item.name, item.type);
-                    const href = item.html_url ?? repo.html_url;
-
-                    return (
-                      <li key={item.path}>
-                        <a
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group flex items-center justify-between gap-3 rounded-xl border border-stone-dark/70 bg-surface/65 px-3.5 py-2.5 transition-all hover:-translate-y-0.5 hover:border-red-700/60 hover:bg-surface"
-                        >
-                          <div className="flex min-w-0 items-center gap-2.5">
-                            {isDir ? (
-                              <svg
-                                aria-hidden="true"
-                                viewBox="0 0 20 20"
-                                fill="none"
-                                className="h-4 w-4 shrink-0 text-moon/85 group-hover:text-red-300"
-                              >
-                                <path
-                                  d="M2.5 5.5C2.5 4.4 3.4 3.5 4.5 3.5H8L9.6 5.2H15.5C16.6 5.2 17.5 6.1 17.5 7.2V14.5C17.5 15.6 16.6 16.5 15.5 16.5H4.5C3.4 16.5 2.5 15.6 2.5 14.5V5.5Z"
-                                  stroke="currentColor"
-                                  strokeWidth="1.5"
-                                />
-                              </svg>
-                            ) : (
-                              <svg
-                                aria-hidden="true"
-                                viewBox="0 0 20 20"
-                                fill="none"
-                                className="h-4 w-4 shrink-0 text-stone group-hover:text-moon"
-                              >
-                                <path
-                                  d="M5 2.5H11.5L15.5 6.5V16.5C15.5 17.1 15.1 17.5 14.5 17.5H5C4.4 17.5 4 17.1 4 16.5V3.5C4 2.9 4.4 2.5 5 2.5Z"
-                                  stroke="currentColor"
-                                  strokeWidth="1.5"
-                                />
-                                <path
-                                  d="M11.5 2.5V6.5H15.5"
-                                  stroke="currentColor"
-                                  strokeWidth="1.5"
-                                />
-                              </svg>
-                            )}
-                            <span className="truncate font-gothic-body text-base font-medium text-foreground group-hover:text-moon">
-                              {item.name}
-                              {isDir ? "/" : ""}
-                            </span>
-                          </div>
-
-                          <span className="shrink-0 text-[10px] tracking-wider text-stone uppercase">
-                            {isDir ? kind : formatBytes(item.size)}
-                          </span>
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </div>

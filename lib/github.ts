@@ -86,6 +86,7 @@ export interface GitHubRepoInsights {
   files: GitHubContentItem[];
   languages: { name: string; bytes: number; percent: number }[];
   recentCommits: GitHubCommitSummary[];
+  readmeSummary: string | null;
 }
 
 const GITHUB_API_BASE = "https://api.github.com";
@@ -410,6 +411,45 @@ async function safeGitHubOptionalFetch<T>(path: string): Promise<T | null> {
   }
 }
 
+function extractReadmeSummary(base64Content?: string): string | null {
+  if (!base64Content) return null;
+  let decoded = "";
+  try {
+    decoded = Buffer.from(base64Content.replace(/\s+/g, ""), "base64").toString(
+      "utf-8"
+    );
+  } catch {
+    return null;
+  }
+
+  // Strip fenced code blocks, HTML tags, images, badges, and markdown headings
+  const cleaned = decoded
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(
+      (line) =>
+        line.length > 0 &&
+        !line.startsWith("#") &&
+        !line.startsWith(">") &&
+        !line.startsWith("|") &&
+        !line.startsWith("---") &&
+        !line.startsWith("===") &&
+        !/^[-*+]\s*$/.test(line)
+    )
+    .map((line) => line.replace(/^[-*+]\s+/, "").replace(/[`*_~]/g, "").trim())
+    .filter((line) => line.length >= 24);
+
+  if (cleaned.length === 0) return null;
+
+  const joined = cleaned.slice(0, 2).join(" ").replace(/\s+/g, " ").trim();
+  if (joined.length <= 240) return joined;
+  return `${joined.slice(0, 237).replace(/\s+\S*$/, "")}...`;
+}
+
 export async function getGitHubRepoInsights(
   owner: string,
   repo: string
@@ -417,7 +457,7 @@ export async function getGitHubRepoInsights(
   const encodedOwner = encodeURIComponent(owner.trim());
   const encodedRepo = encodeURIComponent(repo.trim());
 
-  const [rawContents, rawLanguages, rawCommits] = await Promise.all([
+  const [rawContents, rawLanguages, rawCommits, rawReadme] = await Promise.all([
     safeGitHubOptionalFetch<
       Array<{
         name: string;
@@ -441,6 +481,9 @@ export async function getGitHubRepoInsights(
         author?: { login?: string } | null;
       }>
     >(`/repos/${encodedOwner}/${encodedRepo}/commits?per_page=5`),
+    safeGitHubOptionalFetch<{ content?: string; encoding?: string }>(
+      `/repos/${encodedOwner}/${encodedRepo}/readme`
+    ),
   ]);
 
   const files: GitHubContentItem[] = Array.isArray(rawContents)
@@ -457,7 +500,7 @@ export async function getGitHubRepoInsights(
           if (a.type !== "dir" && b.type === "dir") return 1;
           return a.name.localeCompare(b.name);
         })
-        .slice(0, 18)
+        .slice(0, 40)
     : [];
 
   let languages: { name: string; bytes: number; percent: number }[] = [];
@@ -489,9 +532,15 @@ export async function getGitHubRepoInsights(
       }))
     : [];
 
+  const readmeSummary =
+    rawReadme?.encoding === "base64"
+      ? extractReadmeSummary(rawReadme.content)
+      : null;
+
   return {
     files,
     languages,
     recentCommits,
+    readmeSummary,
   };
 }

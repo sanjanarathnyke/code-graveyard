@@ -177,15 +177,40 @@ async function GraveyardContent({
 
   const { user, buried, stats, appliedSort, appliedLang, availableLanguages } =
     data;
+  const joinedYear = Number.isFinite(Date.parse(user.created_at))
+    ? new Date(user.created_at).getUTCFullYear()
+    : null;
+  const keeperInscription =
+    stats.totalBuried === 0
+      ? "Keeper of an untroubled sanctuary — every creation here still breathes."
+      : stats.topLanguage
+        ? `Caretaker of midnight prototypes and weekend sparks — haunted mostly by ${stats.topLanguage}.`
+        : "Caretaker of midnight prototypes, weekend sparks, and unfinished dreams.";
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8 pb-20 sm:gap-8 sm:px-6 sm:py-10">
-      {/* Developer gothic memorial header */}
-      <section className="relative overflow-hidden rounded-2xl border border-moon/20 bg-surface/90 p-5 shadow-[0_14px_38px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-7">
-        {/* Top moonlit hairline ornament */}
+      {/* Developer gothic gate plaque card */}
+      <section className="relative overflow-hidden rounded-2xl border border-moon/25 bg-surface/90 p-5 shadow-[0_16px_42px_rgba(0,0,0,0.6)] backdrop-blur-md sm:p-7">
+        {/* Top moonlit hairline & subtle corner filigree */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-moon/50 to-transparent"
+          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-moon/55 to-transparent"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t border-l border-moon/35"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t border-r border-moon/35"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b border-l border-moon/35"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-2.5 bottom-2.5 h-3.5 w-3.5 border-r border-b border-moon/35"
         />
 
         <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
@@ -195,7 +220,7 @@ async function GraveyardContent({
               alt={`${user.login}'s GitHub avatar`}
               width={88}
               height={88}
-              className="h-20 w-20 rounded-full border-2 border-moon/50 bg-background object-cover shadow-[0_0_24px_rgba(242,233,201,0.18)] sm:h-22 sm:w-22"
+              className="h-20 w-20 rounded-full border-2 border-moon/55 bg-background object-cover shadow-[0_0_24px_rgba(242,233,201,0.2)] sm:h-22 sm:w-22"
             />
           </div>
 
@@ -219,11 +244,28 @@ async function GraveyardContent({
               </a>
             </div>
 
-            {user.bio && (
-              <p className="mt-2 max-w-2xl font-gothic-body text-base leading-relaxed text-foreground/85 sm:text-lg">
-                {user.bio}
-              </p>
-            )}
+            <p className="mt-2 max-w-2xl font-gothic-body text-base italic leading-relaxed text-foreground/85 sm:text-lg">
+              &ldquo;{keeperInscription}&rdquo;
+            </p>
+
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-[11px] tracking-wider uppercase sm:justify-start">
+              {stats.totalBuried > 0 && (
+                <span className="rounded-full border border-moon/25 bg-background/70 px-3 py-0.5 text-moon/90">
+                  ✦ {stats.totalBuried}{" "}
+                  {stats.totalBuried === 1 ? "Buried Soul" : "Buried Souls"}
+                </span>
+              )}
+              {stats.topLanguage && (
+                <span className="rounded-full border border-stone-dark bg-background/70 px-3 py-0.5 text-stone">
+                  Favored Craft: {stats.topLanguage}
+                </span>
+              )}
+              {joinedYear && (
+                <span className="rounded-full border border-stone-dark bg-background/70 px-3 py-0.5 text-stone">
+                  Keeper Since {joinedYear}
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </section>
