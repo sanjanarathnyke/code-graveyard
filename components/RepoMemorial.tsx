@@ -2,19 +2,20 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import type { GitHubRepo } from "@/lib/github";
+import type { GitHubRepo, GitHubRepoInsights } from "@/lib/github";
 import {
   formatLifespan,
   type BuriedRepo,
   type RepoStatus,
 } from "@/lib/graveyard";
-import { ShareButton } from "./ShareButton";
+import { CryptRelicsSection } from "./CryptRelicsSection";
 
 interface RepoMemorialProps {
   username: string;
   repo: GitHubRepo;
   status: RepoStatus;
   buriedMeta: BuriedRepo;
+  insights: GitHubRepoInsights;
 }
 
 function formatDate(iso: string): string {
@@ -33,6 +34,7 @@ export function RepoMemorial({
   repo,
   status,
   buriedMeta,
+  insights,
 }: RepoMemorialProps) {
   const isDead = status === "dead";
   const isFork = status === "fork";
@@ -59,7 +61,7 @@ export function RepoMemorial({
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-6 px-3 py-8 sm:px-6 sm:py-12">
-      {/* Top breadcrumb + share */}
+      {/* Top breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href={`/@${encodeURIComponent(username)}`}
@@ -68,8 +70,6 @@ export function RepoMemorial({
           <span aria-hidden="true">←</span>
           <span>Back to @{username}&apos;s Graveyard</span>
         </Link>
-
-        <ShareButton label="Share memorial" />
       </div>
 
       {/* Main monument (large stepped-shoulder headstone for dead repos) or status card */}
@@ -301,9 +301,6 @@ export function RepoMemorial({
                 {repo.language}
               </span>
             )}
-            <span className="rounded-full border border-moon/25 bg-background/65 px-3 py-1 text-moon">
-              ★ {repo.stargazers_count.toLocaleString()} stars
-            </span>
             <span className="rounded-full border border-stone/35 bg-background/65 px-3 py-1 text-stone">
               ⑂ {repo.forks_count.toLocaleString()} forks
             </span>
@@ -366,6 +363,9 @@ export function RepoMemorial({
           </div>
         </div>
       </motion.article>
+
+      {/* Demonic / ghostly "Inside the Crypt" section showing what is inside the project */}
+      <CryptRelicsSection repo={repo} insights={insights} />
     </div>
   );
 }

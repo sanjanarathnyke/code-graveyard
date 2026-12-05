@@ -7,6 +7,7 @@ import { GraveyardStateCard } from "@/components/GraveyardStateCard";
 import { RepoMemorial } from "@/components/RepoMemorial";
 import { SiteHeader } from "@/components/SiteHeader";
 import {
+  getGitHubRepoInsights,
   getGitHubRepoWithCommits,
   GitHubError,
   isValidGitHubRepoName,
@@ -107,9 +108,14 @@ async function RepoDetailContent({
   }
 
   let repoData;
+  let insights;
   try {
     await io();
     repoData = await getGitHubRepoWithCommits(username, repoName);
+    insights = await getGitHubRepoInsights(
+      repoData.owner.login,
+      repoData.name
+    );
   } catch (err) {
     if (err instanceof GitHubError) {
       if (err.code === "NOT_FOUND" || err.code === "BAD_REQUEST") {
@@ -170,6 +176,7 @@ async function RepoDetailContent({
         repo={repoData}
         status={status}
         buriedMeta={buriedMeta}
+        insights={insights}
       />
     </main>
   );

@@ -61,8 +61,31 @@ export interface GitHubRepo {
   topics?: string[];
   license: { name: string; spdx_id: string | null } | null;
   default_branch: string;
+  size?: number;
   owner: GitHubRepoOwner;
   commit_count?: number;
+}
+
+export interface GitHubContentItem {
+  name: string;
+  path: string;
+  type: "file" | "dir" | "symlink" | "submodule";
+  size: number;
+  html_url: string | null;
+}
+
+export interface GitHubCommitSummary {
+  sha: string;
+  message: string;
+  date: string | null;
+  author: string;
+  html_url: string;
+}
+
+export interface GitHubRepoInsights {
+  files: GitHubContentItem[];
+  languages: { name: string; bytes: number; percent: number }[];
+  recentCommits: GitHubCommitSummary[];
 }
 
 const GITHUB_API_BASE = "https://api.github.com";
@@ -371,5 +394,104 @@ export async function getGitHubRepoWithCommits(
   return {
     ...repoData,
     commit_count: commitCount,
+  };
+}
+
+async function safeGitHubOptionalFetch<T>(path: string): Promise<T | null> {
+  try {
+    const res = await fetch(`${GITHUB_API_BASE}${path}`, {
+      headers: getGitHubHeaders(),
+      next: { revalidate: REVALIDATE_SECONDS },
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
+export async function getGitHubRepoInsights(
+  owner: string,
+  repo: string
+): Promise<GitHubRepoInsights> {
+  const encodedOwner = encodeURIComponent(owner.trim());
+  const encodedRepo = encodeURIComponent(repo.trim());
+
+  const [rawContents, rawLanguages, rawCommits] = await Promise.all([
+    safeGitHubOptionalFetch<
+      Array<{
+        name: string;
+        path: string;
+        type: "file" | "dir" | "symlink" | "submodule";
+        size: number;
+        html_url: string | null;
+      }>
+    >(`/repos/${encodedOwner}/${encodedRepo}/contents`),
+    safeGitHubOptionalFetch<Record<string, number>>(
+      `/repos/${encodedOwner}/${encodedRepo}/languages`
+    ),
+    safeGitHubOptionalFetch<
+      Array<{
+        sha: string;
+        html_url: string;
+        commit: {
+          message: string;
+          author?: { name?: string; date?: string } | null;
+        };
+        author?: { login?: string } | null;
+      }>
+    >(`/repos/${encodedOwner}/${encodedRepo}/commits?per_page=5`),
+  ]);
+
+  const files: GitHubContentItem[] = Array.isArray(rawContents)
+    ? rawContents
+        .map((item) => ({
+          name: item.name,
+          path: item.path,
+          type: item.type,
+          size: item.size ?? 0,
+          html_url: item.html_url ?? null,
+        }))
+        .sort((a, b) => {
+          if (a.type === "dir" && b.type !== "dir") return -1;
+          if (a.type !== "dir" && b.type === "dir") return 1;
+          return a.name.localeCompare(b.name);
+        })
+        .slice(0, 18)
+    : [];
+
+  let languages: { name: string; bytes: number; percent: number }[] = [];
+  if (rawLanguages && typeof rawLanguages === "object") {
+    const entries = Object.entries(rawLanguages).filter(
+      ([, bytes]) => typeof bytes === "number" && bytes > 0
+    );
+    const totalBytes = entries.reduce((sum, [, b]) => sum + b, 0);
+    if (totalBytes > 0) {
+      languages = entries
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6)
+        .map(([name, bytes]) => ({
+          name,
+          bytes,
+          percent: Math.max(1, Math.round((bytes / totalBytes) * 100)),
+        }));
+    }
+  }
+
+  const recentCommits: GitHubCommitSummary[] = Array.isArray(rawCommits)
+    ? rawCommits.map((entry) => ({
+        sha: entry.sha.slice(0, 7),
+        message: (entry.commit?.message ?? "Silent commit").split("\n")[0],
+        date: entry.commit?.author?.date ?? null,
+        author:
+          entry.author?.login ?? entry.commit?.author?.name ?? owner.trim(),
+        html_url: entry.html_url,
+      }))
+    : [];
+
+  return {
+    files,
+    languages,
+    recentCommits,
   };
 }
