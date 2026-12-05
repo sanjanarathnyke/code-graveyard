@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0f14;
+  --surface: #151b23;
+  --stone: #8b949e;
+  --stone-dark: #3d444d;
+  --foreground: #e6edf3;
+  --moon: #f2e9c9;
+  --moss: #7ba05b;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-stone: var(--stone);
+  --color-stone-dark: var(--stone-dark);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-moon: var(--moon);
+  --color-moss: var(--moss);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-logo: var(--font-pirata-one), serif;
+  --font-heading: var(--font-cinzel), serif;
+  --font-sans: var(--font-inter), sans-serif;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+}
+
+@keyframes fog-drift {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(4%, -6px, 0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.45;
+  }
+}
+
+@keyframes fog-drift-reverse {
+  0% {
+    transform: translate3d(5%, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-5%, -8px, 0);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(5%, 0, 0);
+    opacity: 0.35;
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-fog-slow {
+  animation: fog-drift 22s ease-in-out infinite;
+}
+
+.animate-fog-slower {
+  animation: fog-drift-reverse 30s ease-in-out infinite;
+}
+
+.animate-star-twinkle {
+  animation: star-twinkle 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fog-slow,
+  .animate-fog-slower,
+  .animate-star-twinkle {
+    animation: none;
+  }
 }
