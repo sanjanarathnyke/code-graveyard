@@ -299,7 +299,7 @@ async function GraveyardContent({
               <StatsPanel username={user.login} stats={stats} />
             ) : (
               <section aria-label="Buried repositories">
-                <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
                   {buried.map((repo, index) => (
                     <Tombstone
                       key={repo.id}

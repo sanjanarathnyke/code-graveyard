@@ -25,7 +25,7 @@ function GatePillar({ side }: { side: "left" | "right" }) {
       aria-hidden="true"
       viewBox="0 0 80 460"
       preserveAspectRatio="none"
-      className={`h-full w-10 shrink-0 sm:w-16 md:w-20 ${
+      className={`h-full w-8 shrink-0 sm:w-16 md:w-20 ${
         side === "right" ? "-scale-x-100" : ""
       }`}
     >
@@ -319,11 +319,11 @@ export function DiggingSmokeOverlay({ active }: DiggingSmokeOverlayProps) {
           />
         </svg>
 
-        <p className="crypt-text-pulse mt-4 font-logo text-4xl tracking-[0.12em] text-moon sm:text-5xl">
+        <p className="crypt-text-pulse mt-4 font-logo text-3xl tracking-[0.12em] text-moon sm:text-5xl">
           Opening the Crypt...
         </p>
 
-        <p className="mt-2 font-gothic-body text-base tracking-[0.22em] text-stone uppercase sm:text-lg">
+        <p className="mt-2 font-gothic-body text-sm tracking-[0.2em] text-stone uppercase sm:text-lg sm:tracking-[0.22em]">
           Parting the midnight fog
         </p>
       </div>
@@ -331,9 +331,9 @@ export function DiggingSmokeOverlay({ active }: DiggingSmokeOverlayProps) {
       {/* Foreground 3D Double Wrought-Iron Cemetery Gates swinging open! */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 flex items-end justify-center px-2 pb-0 sm:px-6"
+        className="pointer-events-none absolute inset-0 z-20 flex items-end justify-center px-1.5 pb-0 sm:px-6"
       >
-        <div className="relative flex h-[84vh] max-h-[720px] w-full max-w-5xl items-end">
+        <div className="relative flex h-[64vh] max-h-[520px] w-full max-w-5xl items-end sm:h-[84vh] sm:max-h-[720px]">
           {/* Perched gothic bat crest hovering above the archway center */}
           <svg
             viewBox="0 0 64 28"

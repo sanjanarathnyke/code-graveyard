@@ -94,9 +94,9 @@ export function GraveyardBackground() {
       ))}
 
       {/* Luminous harvest full moon + radiant lavender-gold halo */}
-      <div className="animate-moon-pulse absolute top-14 right-6 sm:top-16 sm:right-14 md:right-24">
+      <div className="animate-moon-pulse absolute top-14 right-4 sm:top-16 sm:right-14 md:right-24">
         <div
-          className="h-28 w-28 rounded-full sm:h-36 sm:w-36 md:h-40 md:w-40"
+          className="h-20 w-20 rounded-full sm:h-36 sm:w-36 md:h-40 md:w-40"
           style={{
             background:
               "radial-gradient(circle at 38% 35%, #fffef2 0%, #fff1b8 54%, #edd382 100%)",

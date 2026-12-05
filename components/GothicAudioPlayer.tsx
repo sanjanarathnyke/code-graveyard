@@ -179,7 +179,7 @@ export function GothicAudioPlayer() {
   }, []);
 
   return (
-    <div className="fixed top-3 right-3 z-40 sm:top-3.5 sm:right-5">
+    <div className="fixed top-2.5 right-2.5 z-40 sm:top-3.5 sm:right-5">
       <audio
         ref={audioRef}
         src="/sound/graveyard-reflections.mp3"
@@ -205,7 +205,7 @@ export function GothicAudioPlayer() {
             ? "Click to seal the sound into silence"
             : "Click to unleash the Abyssal Echoes"
         }
-        className={`group relative flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-full border px-4 py-2 backdrop-blur-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400 ${
+        className={`group relative flex cursor-pointer items-center gap-1.5 overflow-hidden rounded-full border px-2.5 py-1.5 backdrop-blur-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400 sm:gap-2.5 sm:px-4 sm:py-2 ${
           isEnabled
             ? "border-purple-500/65 bg-[#1a1236]/90 text-moon shadow-[0_0_26px_rgba(168,85,247,0.34)] hover:border-moon/65"
             : "border-stone-dark/90 bg-surface/85 text-stone shadow-[0_8px_24px_rgba(7,4,18,0.55)] hover:border-purple-500/55 hover:text-foreground"
@@ -300,13 +300,18 @@ export function GothicAudioPlayer() {
           />
         </span>
 
-        {/* Pure demonic-vibe label — no ON/OFF pill */}
+        {/* Pure demonic-vibe label — compact on phones, full on sm+ */}
         <span
-          className={`font-heading text-[11px] font-semibold tracking-[0.16em] uppercase sm:text-xs ${
+          className={`font-heading text-[10px] font-semibold tracking-[0.14em] uppercase sm:text-xs sm:tracking-[0.16em] ${
             isEnabled ? "text-moon" : "text-stone"
           }`}
         >
-          {isEnabled ? "Abyssal Echoes" : "Sealed Silence"}
+          <span className="sm:hidden">
+            {isEnabled ? "Echoes" : "Silent"}
+          </span>
+          <span className="hidden sm:inline">
+            {isEnabled ? "Abyssal Echoes" : "Sealed Silence"}
+          </span>
         </span>
       </motion.button>
     </div>

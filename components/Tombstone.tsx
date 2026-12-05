@@ -32,7 +32,7 @@ export function Tombstone({ username, repo, index }: TombstoneProps) {
     >
       <Link
         href={`/@${encodeURIComponent(username)}/public/${encodeURIComponent(repo.name)}`}
-        className="relative flex min-h-[290px] w-full flex-col items-center justify-end focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moon sm:min-h-[320px]"
+        className="relative flex min-h-[218px] w-full flex-col items-center justify-end focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moon sm:min-h-[300px] md:min-h-[316px]"
       >
         {/* Wide stepped-shoulder 3D tombstone silhouette + grass tufts */}
         <svg
@@ -132,13 +132,13 @@ export function Tombstone({ username, repo, index }: TombstoneProps) {
         </svg>
 
         {/* Carved foreground content strictly inside the recessed stone walls */}
-        <div className="relative z-10 flex h-full w-full flex-col items-center justify-between pt-8 pb-9 pl-[18.5%] pr-[21%] text-center sm:pt-9 sm:pb-10">
+        <div className="relative z-10 flex h-full w-full flex-col items-center justify-between pt-5 pb-6 pl-[17%] pr-[19.5%] text-center sm:pt-9 sm:pb-10 sm:pl-[18.5%] sm:pr-[21%]">
           {/* Bold carved cross in upper arch */}
           <div className="flex flex-col items-center">
             <svg
               aria-hidden="true"
               viewBox="0 0 36 44"
-              className="h-8 w-7 transition-transform duration-300 group-hover:scale-105 sm:h-9 sm:w-8"
+              className="h-6 w-5 transition-transform duration-300 group-hover:scale-105 sm:h-9 sm:w-8"
             >
               <path
                 d="M15 3 H23 V14 H33 V22 H23 V42 H15 V22 H5 V14 H15 Z"
@@ -151,34 +151,34 @@ export function Tombstone({ username, repo, index }: TombstoneProps) {
               />
             </svg>
 
-            <span className="mt-1 font-logo text-2xl tracking-[0.14em] text-moon drop-shadow-[2px_2px_0_rgba(11,15,20,0.95)] sm:text-3xl">
+            <span className="mt-0.5 font-logo text-xl tracking-[0.14em] text-moon drop-shadow-[2px_2px_0_rgba(11,15,20,0.95)] sm:mt-1 sm:text-3xl">
               RIP
             </span>
           </div>
 
           {/* Repo name & years */}
-          <div className="my-2 flex w-full flex-col items-center">
-            <h3 className="line-clamp-3 w-full break-words [overflow-wrap:anywhere] font-heading text-xs font-bold leading-snug text-foreground transition-colors group-hover:text-moon sm:text-sm">
+          <div className="my-1.5 flex w-full flex-col items-center sm:my-2">
+            <h3 className="line-clamp-3 w-full break-words [overflow-wrap:anywhere] font-heading text-[11px] font-bold leading-snug text-foreground transition-colors group-hover:text-moon sm:text-sm">
               {repo.name}
             </h3>
 
-            <p className="mt-1.5 text-[11px] font-semibold tracking-widest text-moon/80">
+            <p className="mt-1 text-[10px] font-semibold tracking-widest text-moon/80 sm:mt-1.5 sm:text-[11px]">
               {yearRange}
             </p>
 
             {/* Iconic double carved stone underline */}
             <div
               aria-hidden="true"
-              className="mt-2.5 flex flex-col items-center gap-1"
+              className="mt-2 flex flex-col items-center gap-1 sm:mt-2.5"
             >
-              <span className="h-[3px] w-16 rounded-full bg-moon/80 shadow-[1px_2px_0_rgba(11,15,20,0.9)]" />
-              <span className="h-[3px] w-8 rounded-full bg-moon/65 shadow-[1px_2px_0_rgba(11,15,20,0.9)]" />
+              <span className="h-[2.5px] w-11 rounded-full bg-moon/80 shadow-[1px_2px_0_rgba(11,15,20,0.9)] sm:h-[3px] sm:w-16" />
+              <span className="h-[2.5px] w-6 rounded-full bg-moon/65 shadow-[1px_2px_0_rgba(11,15,20,0.9)] sm:h-[3px] sm:w-8" />
             </div>
           </div>
 
           {/* Compact carved metadata line */}
           <div className="flex flex-wrap items-center justify-center text-[10px] font-semibold tracking-wider text-foreground/90 sm:text-[11px]">
-            <span>{repo.language ?? "Unknown"}</span>
+            <span className="truncate max-w-full">{repo.language ?? "Unknown"}</span>
           </div>
         </div>
       </Link>

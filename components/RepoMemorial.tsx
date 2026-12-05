@@ -79,8 +79,8 @@ export function RepoMemorial({
         transition={{ type: "spring", stiffness: 120, damping: 14 }}
         className={`relative ${
           isDead
-            ? "pt-10 pb-20 pl-[15%] pr-[17.5%] sm:pt-12 sm:pb-24"
-            : "overflow-hidden rounded-2xl border border-stone-dark bg-surface/90 p-6 shadow-2xl sm:p-10"
+            ? "pt-8 pb-14 pl-[13.5%] pr-[16%] sm:pt-12 sm:pb-24 sm:pl-[15%] sm:pr-[17.5%]"
+            : "overflow-hidden rounded-2xl border border-stone-dark bg-surface/90 p-5 shadow-2xl sm:p-10"
         }`}
       >
         {/* Spacious stepped-shoulder 3D headstone silhouette + grass tufts for dead repos */}
@@ -188,7 +188,7 @@ export function RepoMemorial({
               <svg
                 aria-hidden="true"
                 viewBox="0 0 36 44"
-                className="h-11 w-9 sm:h-12 sm:w-10"
+                className="h-9 w-7 sm:h-12 sm:w-10"
               >
                 <path
                   d="M15 3 H23 V14 H33 V22 H23 V42 H15 V22 H5 V14 H15 Z"
@@ -200,7 +200,7 @@ export function RepoMemorial({
                   fill="#f2e9c9"
                 />
               </svg>
-              <span className="mt-1 font-logo text-4xl tracking-[0.14em] text-moon drop-shadow-[2px_2px_0_rgba(11,15,20,0.95)] sm:text-5xl">
+              <span className="mt-1 font-logo text-3xl tracking-[0.14em] text-moon drop-shadow-[2px_2px_0_rgba(11,15,20,0.95)] sm:text-5xl">
                 RIP
               </span>
             </div>
@@ -212,7 +212,7 @@ export function RepoMemorial({
             </span>
           )}
 
-          <h1 className="mt-6 w-full break-words [overflow-wrap:anywhere] font-heading text-2xl font-bold text-foreground sm:text-4xl">
+          <h1 className="mt-4 w-full break-words [overflow-wrap:anywhere] font-heading text-xl font-bold text-foreground sm:mt-6 sm:text-4xl">
             {repo.name}
           </h1>
 
@@ -256,39 +256,39 @@ export function RepoMemorial({
           )}
 
           {/* Metric tiles — fits strictly inside the recessed carved panel */}
-          <dl className="mt-6 grid w-full grid-cols-2 gap-2.5 text-left sm:grid-cols-4 sm:gap-3">
-            <div className="rounded-xl border border-stone/25 bg-background/60 p-3">
-              <dt className="text-[10px] uppercase tracking-wider text-stone">
+          <dl className="mt-5 grid w-full grid-cols-2 gap-2 text-left sm:mt-6 sm:grid-cols-4 sm:gap-3">
+            <div className="rounded-xl border border-stone/25 bg-background/60 p-2.5 sm:p-3">
+              <dt className="text-[9px] uppercase tracking-wider text-stone sm:text-[10px]">
                 Created
               </dt>
-              <dd className="mt-1 text-xs font-semibold text-foreground sm:text-sm">
+              <dd className="mt-1 text-[11px] font-semibold text-foreground sm:text-sm">
                 {formatDate(repo.created_at)}
               </dd>
             </div>
 
-            <div className="rounded-xl border border-stone/25 bg-background/60 p-3">
-              <dt className="text-[10px] uppercase tracking-wider text-stone">
+            <div className="rounded-xl border border-stone/25 bg-background/60 p-2.5 sm:p-3">
+              <dt className="text-[9px] uppercase tracking-wider text-stone sm:text-[10px]">
                 Last Push
               </dt>
-              <dd className="mt-1 text-xs font-semibold text-foreground sm:text-sm">
+              <dd className="mt-1 text-[11px] font-semibold text-foreground sm:text-sm">
                 {formatDate(buriedMeta.pushed_at)}
               </dd>
             </div>
 
-            <div className="rounded-xl border border-stone/25 bg-background/60 p-3">
-              <dt className="text-[10px] uppercase tracking-wider text-stone">
+            <div className="rounded-xl border border-stone/25 bg-background/60 p-2.5 sm:p-3">
+              <dt className="text-[9px] uppercase tracking-wider text-stone sm:text-[10px]">
                 Lifespan
               </dt>
-              <dd className="mt-1 text-xs font-semibold text-moon sm:text-sm">
+              <dd className="mt-1 text-[11px] font-semibold text-moon sm:text-sm">
                 {formatLifespan(buriedMeta.lifespanDays)}
               </dd>
             </div>
 
-            <div className="rounded-xl border border-stone/25 bg-background/60 p-3">
-              <dt className="text-[10px] uppercase tracking-wider text-stone">
+            <div className="rounded-xl border border-stone/25 bg-background/60 p-2.5 sm:p-3">
+              <dt className="text-[9px] uppercase tracking-wider text-stone sm:text-[10px]">
                 Commits
               </dt>
-              <dd className="mt-1 text-xs font-semibold text-moon sm:text-sm">
+              <dd className="mt-1 text-[11px] font-semibold text-moon sm:text-sm">
                 {isFork ? "Fork" : buriedMeta.commitCount.toLocaleString()}
               </dd>
             </div>

@@ -28,11 +28,6 @@
 }
 
 @layer base {
-  html,
-  body {
-    cursor: url("/cursors/shovel.svg") 2 2, auto;
-  }
-
   body {
     background-color: var(--background);
     color: var(--foreground);
@@ -55,14 +50,30 @@
   }
 }
 
-a,
-button,
-select,
-summary,
-[role="button"],
-[role="option"],
-.cursor-pointer {
-  cursor: url("/cursors/shovel-dig.svg") 2 2, pointer !important;
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body {
+    cursor: url("/cursors/shovel.svg") 2 2, auto;
+  }
+
+  a,
+  button,
+  select,
+  summary,
+  [role="button"],
+  [role="option"],
+  .cursor-pointer {
+    cursor: url("/cursors/shovel-dig.svg") 2 2, pointer !important;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes fog-drift {

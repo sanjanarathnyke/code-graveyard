@@ -4,10 +4,10 @@ import { GothicHeaderCarousel } from "./GothicHeaderCarousel";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-stone-dark/70 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pr-52">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-2.5 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-3 sm:pr-56">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2.5 self-start pr-44 font-logo text-2xl tracking-wide text-moon transition-opacity hover:opacity-95 sm:pr-0 sm:text-3xl"
+          className="group inline-flex items-center gap-2 self-start pr-28 font-logo text-2xl tracking-wide text-moon transition-opacity hover:opacity-95 sm:gap-2.5 sm:pr-0 sm:text-3xl"
         >
           <svg
             aria-hidden="true"

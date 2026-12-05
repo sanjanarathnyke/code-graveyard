@@ -14,11 +14,11 @@ export function GraveyardLoadingSkeleton() {
       <div className="h-14 w-full animate-pulse rounded-2xl border border-stone-dark/60 bg-surface/60" />
 
       {/* Stepped-shoulder tombstone silhouettes: 2 cols mobile, 3 tablet, 4 desktop */}
-      <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
         {Array.from({ length: 8 }).map((_, idx) => (
           <div
             key={idx}
-            className="flex min-h-[290px] animate-pulse items-end justify-center sm:min-h-[320px]"
+            className="flex min-h-[218px] animate-pulse items-end justify-center sm:min-h-[300px] md:min-h-[316px]"
           >
             <svg
               aria-hidden="true"

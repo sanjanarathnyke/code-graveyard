@@ -111,16 +111,16 @@ export function GraveyardControls({
   return (
     <div className="space-y-4">
       {/* Top bar: Section tabs + Gothic Sort dropdown + Share */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-dark/90 bg-surface/90 p-3 shadow-md backdrop-blur-md">
+      <div className="relative z-10 flex flex-col items-stretch gap-3 rounded-2xl border border-stone-dark/90 bg-surface/90 p-3 shadow-md backdrop-blur-md sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         {/* Section switcher */}
         <nav
           aria-label="Graveyard sections"
-          className="inline-flex rounded-xl border border-stone-dark/80 bg-background/70 p-1"
+          className="grid grid-cols-2 rounded-xl border border-stone-dark/80 bg-background/70 p-1 sm:inline-flex"
         >
           <Link
             href={graveyardHref}
             aria-current={section === "graveyard" ? "page" : undefined}
-            className={`rounded-lg px-3.5 py-1.5 font-heading text-xs font-semibold tracking-wide transition-colors sm:text-sm ${
+            className={`rounded-lg px-3 py-1.5 text-center font-heading text-xs font-semibold tracking-wide transition-colors sm:px-3.5 sm:text-sm ${
               section === "graveyard"
                 ? "bg-moon text-background shadow-sm"
                 : "text-stone hover:text-foreground"
@@ -131,7 +131,7 @@ export function GraveyardControls({
           <Link
             href={statsHref}
             aria-current={section === "stats" ? "page" : undefined}
-            className={`rounded-lg px-3.5 py-1.5 font-heading text-xs font-semibold tracking-wide transition-colors sm:text-sm ${
+            className={`rounded-lg px-3 py-1.5 text-center font-heading text-xs font-semibold tracking-wide transition-colors sm:px-3.5 sm:text-sm ${
               section === "stats"
                 ? "bg-moon text-background shadow-sm"
                 : "text-stone hover:text-foreground"
@@ -142,10 +142,10 @@ export function GraveyardControls({
         </nav>
 
         {/* Right controls */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end sm:gap-2.5">
           {section === "graveyard" && totalBuried > 0 && (
             <div ref={sortRef} className="relative flex items-center gap-2">
-              <span className="font-heading text-[11px] tracking-[0.16em] text-stone uppercase sm:text-xs">
+              <span className="font-heading text-[11px] tracking-[0.14em] text-stone uppercase sm:text-xs sm:tracking-[0.16em]">
                 Sort:
               </span>
               <button
@@ -154,7 +154,7 @@ export function GraveyardControls({
                 aria-haspopup="listbox"
                 aria-expanded={sortOpen}
                 aria-label="Sort buried repositories"
-                className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-1.5 font-heading text-xs font-semibold tracking-wider transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moon sm:text-sm ${
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 font-heading text-xs font-semibold tracking-wider transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moon sm:gap-2 sm:px-3.5 sm:text-sm ${
                   sortOpen
                     ? "border-moon/65 bg-background text-moon shadow-[0_0_18px_rgba(242,233,201,0.14)]"
                     : "border-stone-dark bg-background/85 text-foreground hover:border-moon/45 hover:text-moon"
@@ -191,7 +191,7 @@ export function GraveyardControls({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -6, scale: 0.97 }}
                     transition={{ type: "spring", stiffness: 280, damping: 24 }}
-                    className="absolute top-full right-0 z-30 mt-2 w-56 overflow-hidden rounded-xl border border-moon/35 bg-[#150f2c]/95 p-1.5 shadow-[0_18px_40px_rgba(7,4,18,0.82)] backdrop-blur-md"
+                    className="absolute top-full left-0 z-30 mt-2 w-56 overflow-hidden rounded-xl border border-moon/35 bg-[#150f2c]/95 p-1.5 shadow-[0_18px_40px_rgba(7,4,18,0.82)] backdrop-blur-md sm:right-0 sm:left-auto"
                   >
                     {SORT_OPTIONS.map((option) => {
                       const active = option.value === sort;
@@ -236,10 +236,10 @@ export function GraveyardControls({
         </div>
       </div>
 
-      {/* Language filter pills (graveyard view only) */}
+      {/* Language filter pills — swipeable single row on mobile, wrapping on tablet/desktop */}
       {section === "graveyard" && availableLanguages.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-stone">Language:</span>
+        <div className="no-scrollbar -mx-1 flex flex-nowrap items-center gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+          <span className="shrink-0 text-xs text-stone">Language:</span>
           <Link
             href={buildGraveyardHref(username, {
               section: "graveyard",
@@ -247,7 +247,7 @@ export function GraveyardControls({
               lang: null,
             })}
             aria-current={!lang ? "true" : undefined}
-            className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+            className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors sm:py-1 ${
               !lang
                 ? "border-moss bg-moss/20 text-moon"
                 : "border-stone-dark bg-surface/70 text-stone hover:border-stone hover:text-foreground"
@@ -268,7 +268,7 @@ export function GraveyardControls({
                   lang: language,
                 })}
                 aria-current={isActive ? "true" : undefined}
-                className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors sm:py-1 ${
                   isActive
                     ? "border-moss bg-moss/20 text-moon"
                     : "border-stone-dark bg-surface/70 text-stone hover:border-stone hover:text-foreground"
@@ -280,7 +280,7 @@ export function GraveyardControls({
           })}
 
           {lang && (
-            <span className="ml-auto text-xs text-stone">
+            <span className="ml-auto shrink-0 text-xs text-stone">
               Showing {filteredCount} of {totalBuried}
             </span>
           )}

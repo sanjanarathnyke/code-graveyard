@@ -3,9 +3,9 @@ import { SearchForm } from "@/components/SearchForm";
 
 export default function HomePage() {
   return (
-    <main className="relative flex flex-1 flex-col items-center justify-center px-4 py-16 text-center sm:px-6 sm:py-24">
+    <main className="relative flex flex-1 flex-col items-center justify-center px-4 pt-20 pb-12 text-center sm:px-6 sm:py-24">
       <div className="mx-auto flex w-full max-w-2xl flex-col items-center">
-        <h1 className="animate-logo-breathe font-logo text-6xl tracking-wide text-moon sm:text-7xl md:text-8xl">
+        <h1 className="animate-logo-breathe font-logo text-5xl tracking-wide text-moon sm:text-7xl md:text-8xl">
           Code Graveyard
         </h1>
 
@@ -32,7 +32,7 @@ export default function HomePage() {
         </div>
 
         {/* Gothic stone feature plaques */}
-        <div className="mt-14 grid w-full max-w-2xl grid-cols-1 gap-3.5 text-left sm:grid-cols-3">
+        <div className="mt-10 grid w-full max-w-2xl grid-cols-1 gap-3 text-left sm:mt-14 sm:grid-cols-3 sm:gap-3.5">
           <div className="group relative overflow-hidden rounded-xl border border-stone-dark/85 bg-surface/75 p-4 shadow-lg backdrop-blur-sm transition-all hover:-translate-y-1 hover:border-moon/40">
             <span
               aria-hidden="true"
