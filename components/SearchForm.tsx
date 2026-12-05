@@ -84,7 +84,7 @@ export function SearchForm({
         router.push(result.route);
       });
       setIsDelaying(false);
-    }, 700);
+    }, 2100);
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {

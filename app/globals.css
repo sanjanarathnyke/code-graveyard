@@ -559,23 +559,94 @@ summary,
   animation: crack-pulse 3.8s ease-in-out infinite;
 }
 
+@keyframes crypt-overlay-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes crypt-gate-left-open {
+  0% {
+    transform: rotateY(0deg);
+  }
+  12% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(-78deg);
+  }
+}
+
+@keyframes crypt-gate-right-open {
+  0% {
+    transform: rotateY(0deg);
+  }
+  12% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(78deg);
+  }
+}
+
+@keyframes crypt-through-gate-reveal {
+  0% {
+    opacity: 0.15;
+    transform: scale(0.88);
+    filter: blur(5px);
+  }
+  40% {
+    opacity: 0.65;
+    filter: blur(1.5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.03);
+    filter: blur(0px);
+  }
+}
+
+.crypt-overlay-enter {
+  animation: crypt-overlay-in 0.4s ease-out forwards;
+}
+
+.crypt-gate-left {
+  transform-origin: 0% 50%;
+  animation: crypt-gate-left-open 2.4s cubic-bezier(0.37, 0, 0.2, 1) forwards;
+  will-change: transform;
+}
+
+.crypt-gate-right {
+  transform-origin: 100% 50%;
+  animation: crypt-gate-right-open 2.4s cubic-bezier(0.37, 0, 0.2, 1) forwards;
+  will-change: transform;
+}
+
+.crypt-through-gate {
+  animation: crypt-through-gate-reveal 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
 .crypt-fog-left {
-  animation: crypt-fog-surge-left 2.4s ease-out infinite alternate;
+  animation: crypt-fog-surge-left 3.8s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 
 .crypt-fog-right {
-  animation: crypt-fog-surge-right 2.8s ease-out infinite alternate;
+  animation: crypt-fog-surge-right 4.4s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 
 .crypt-fog-center {
-  animation: crypt-fog-billow 2.2s ease-out infinite alternate;
+  animation: crypt-fog-billow 3.6s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 
 .crypt-ember {
-  animation: crypt-ember-rise 1.9s ease-out infinite;
+  animation: crypt-ember-rise 2.6s ease-out infinite;
   will-change: transform, opacity;
 }
 
