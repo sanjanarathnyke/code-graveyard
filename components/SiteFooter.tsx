@@ -1,11 +1,17 @@
 import Link from "next/link";
+import { CopyrightYear } from "./CopyrightYear";
 
 export function SiteFooter() {
   return (
     <footer className="relative z-10 mt-auto border-t border-stone-dark/70 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 text-center sm:flex-row sm:px-6 sm:text-left">
-        <p className="font-logo text-base tracking-wide text-moon/90">
-          Code Graveyard
+        <p className="flex items-center gap-2 font-gothic-body text-sm text-stone">
+          <span>
+            © <CopyrightYear />
+          </span>
+          <span className="font-logo text-base tracking-wide text-moon/90">
+            Code Graveyard
+          </span>
         </p>
 
         <nav
