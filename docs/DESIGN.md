@@ -16,8 +16,7 @@ Moonlit graveyard: dark, foggy, a bit funny. Not horror or gore.
 
 ## Fonts (Google Fonts via next/font)
 - Logo: `Pirata One`
-- Headings and tombstone names: `Cinzel`
-- Body and inputs: `Inter`
+- Headings, tombstone names, body and inputs: `Cinzel`
 
 ## Components
 - Tombstone: rounded top, stone gradient, repo name, years, language, "RIP"

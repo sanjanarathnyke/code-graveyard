@@ -12,7 +12,7 @@ import { StatsPanel } from "@/components/StatsPanel";
 import { Tombstone } from "@/components/Tombstone";
 import {
   getGitHubUser,
-  getGitHubUserRepos,
+  getGitHubUserReposWithCommits,
   GitHubError,
   isValidGitHubUsername,
 } from "@/lib/github";
@@ -119,7 +119,7 @@ async function GraveyardContent({
     await io();
     const [user, repos] = await Promise.all([
       getGitHubUser(username),
-      getGitHubUserRepos(username),
+      getGitHubUserReposWithCommits(username),
     ]);
     data = buildGraveyardData(user, repos, {
       sort: rawSort,
@@ -179,43 +179,52 @@ async function GraveyardContent({
     data;
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-8 pb-20 sm:gap-8 sm:px-6 sm:py-10">
-      {/* Developer profile header */}
-      <section className="flex flex-col items-center gap-5 rounded-2xl border border-stone-dark bg-surface/85 p-5 text-center shadow-lg backdrop-blur-sm sm:flex-row sm:p-6 sm:text-left">
-        <Image
-          src={user.avatar_url}
-          alt={`${user.login}'s GitHub avatar`}
-          width={84}
-          height={84}
-          className="h-20 w-20 shrink-0 rounded-full border-2 border-moon/45 bg-background object-cover shadow-md sm:h-21 sm:w-21"
+    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8 pb-20 sm:gap-8 sm:px-6 sm:py-10">
+      {/* Developer gothic memorial header */}
+      <section className="relative overflow-hidden rounded-2xl border border-moon/20 bg-surface/90 p-5 shadow-[0_14px_38px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-7">
+        {/* Top moonlit hairline ornament */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-moon/50 to-transparent"
         />
 
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1 sm:justify-start">
-            <h1 className="font-heading text-2xl font-bold text-moon sm:text-3xl">
-              {user.name ? `${user.name}'s Graveyard` : `@${user.login}'s Graveyard`}
-            </h1>
-            <a
-              href={user.html_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-moss transition-colors hover:text-moon"
-            >
-              @{user.login} ↗
-            </a>
+        <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
+          <div className="relative shrink-0">
+            <Image
+              src={user.avatar_url}
+              alt={`${user.login}'s GitHub avatar`}
+              width={88}
+              height={88}
+              className="h-20 w-20 rounded-full border-2 border-moon/50 bg-background object-cover shadow-[0_0_24px_rgba(242,233,201,0.18)] sm:h-22 sm:w-22"
+            />
           </div>
 
-          {user.bio && (
-            <p className="mt-1.5 max-w-2xl text-sm text-foreground/85">
-              {user.bio}
-            </p>
-          )}
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 sm:justify-start">
+              <h1 className="font-heading text-2xl font-bold tracking-wide text-moon drop-shadow-[0_2px_12px_rgba(242,233,201,0.16)] sm:text-3xl">
+                {user.name
+                  ? `${user.name}'s Graveyard`
+                  : `@${user.login}'s Graveyard`}
+              </h1>
+              <a
+                href={user.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-full border border-moss/35 bg-moss/10 px-2.5 py-0.5 font-gothic-body text-base font-semibold text-moss transition-colors hover:border-moon/45 hover:text-moon"
+              >
+                <span>@{user.login}</span>
+                <span aria-hidden="true" className="text-xs">
+                  ↗
+                </span>
+              </a>
+            </div>
 
-          <p className="mt-2 text-xs text-stone">
-            {stats.totalBuried === 0
-              ? `Checked ${stats.totalOwnedRepos} original public repos — zero abandoned!`
-              : `${stats.totalBuried} ${stats.totalBuried === 1 ? "project" : "projects"} resting peacefully (quiet for 365+ days)`}
-          </p>
+            {user.bio && (
+              <p className="mt-2 max-w-2xl font-gothic-body text-base leading-relaxed text-foreground/85 sm:text-lg">
+                {user.bio}
+              </p>
+            )}
+          </div>
         </div>
       </section>
 
@@ -223,8 +232,8 @@ async function GraveyardContent({
         <GraveyardStateCard
           icon="🌱"
           title="Not a Single Tombstone in Sight!"
-          description={`Every original public repository owned by @${user.login} has been pushed within the last year — or they haven't left any projects behind yet.`}
-          hint="Only public, owned, non-fork repos untouched for 365+ days appear here."
+          description={`Every original public repository owned by @${user.login} has more than 5 commits — or they haven't left any early prototypes behind yet.`}
+          hint="Only public, owned, non-fork repos with 5 or fewer commits appear here."
           externalHref={user.html_url}
           externalLabel={`Visit @${user.login} on GitHub ↗`}
           showSearch

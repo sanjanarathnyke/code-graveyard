@@ -7,7 +7,7 @@ import { GraveyardStateCard } from "@/components/GraveyardStateCard";
 import { RepoMemorial } from "@/components/RepoMemorial";
 import { SiteHeader } from "@/components/SiteHeader";
 import {
-  getGitHubRepo,
+  getGitHubRepoWithCommits,
   GitHubError,
   isValidGitHubRepoName,
   isValidGitHubUsername,
@@ -44,7 +44,7 @@ export async function generateMetadata(
 
   try {
     await io();
-    const repoData = await getGitHubRepo(username, repo);
+    const repoData = await getGitHubRepoWithCommits(username, repo);
     const status = getRepoStatus(repoData);
     const statusLine =
       status === "dead"
@@ -109,7 +109,7 @@ async function RepoDetailContent({
   let repoData;
   try {
     await io();
-    repoData = await getGitHubRepo(username, repoName);
+    repoData = await getGitHubRepoWithCommits(username, repoName);
   } catch (err) {
     if (err instanceof GitHubError) {
       if (err.code === "NOT_FOUND" || err.code === "BAD_REQUEST") {

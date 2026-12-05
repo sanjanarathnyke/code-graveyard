@@ -1,6 +1,6 @@
 import type { GitHubRepo, GitHubUser } from "./github";
 
-export const DEAD_THRESHOLD_DAYS = 365;
+export const MAX_DEAD_COMMITS = 5;
 const MS_PER_DAY = 86_400_000;
 
 export type GraveyardSection = "graveyard" | "stats";
@@ -22,6 +22,7 @@ export interface BuriedRepo {
   pushed_at: string;
   homepage: string | null;
   topics: string[];
+  commitCount: number;
   bornYear: number;
   diedYear: number;
   lifespanDays: number;
@@ -68,7 +69,7 @@ export interface GraveyardResult {
 
 const EPITAPHS = [
   "Gone, but still in the git history.",
-  "Swore it would ship next weekend.",
+  "Swore commit #6 would ship next weekend.",
   "Resting peacefully after one glorious sprint.",
   "A brave idea that taught us something new.",
   "Paused indefinitely for a shinier side project.",
@@ -91,12 +92,15 @@ function hashString(input: string): number {
   return Math.abs(hash);
 }
 
-export function getEpitaph(repo: GitHubRepo, lifespanDays: number): string {
+export function getEpitaph(repo: GitHubRepo, commitCount: number): string {
   if (repo.archived) {
     return "Officially laid to rest and archived with honors.";
   }
-  if (lifespanDays <= 1) {
-    return "A single weekend spark that burned bright and fast.";
+  if (commitCount === 0) {
+    return "A pristine empty plot — big dreams, zero commits.";
+  }
+  if (commitCount === 1) {
+    return "Initial commit... and then peaceful silence.";
   }
   if (repo.stargazers_count >= 50) {
     return "Beloved by many, peacefully retired to legend.";
@@ -107,8 +111,7 @@ export function getEpitaph(repo: GitHubRepo, lifespanDays: number): string {
 
 export function isDeadRepo(
   repo: GitHubRepo,
-  ownerUsername?: string,
-  nowMs: number = Date.now()
+  ownerUsername?: string
 ): boolean {
   if (repo.private) return false;
   if (repo.fork) return false;
@@ -120,19 +123,16 @@ export function isDeadRepo(
     return false;
   }
 
-  const pushedMs = Date.parse(getLastActivityIso(repo));
-  if (!Number.isFinite(pushedMs)) return false;
+  if (typeof repo.commit_count !== "number" || !Number.isFinite(repo.commit_count)) {
+    return false;
+  }
 
-  const ageDays = (nowMs - pushedMs) / MS_PER_DAY;
-  return ageDays > DEAD_THRESHOLD_DAYS;
+  return repo.commit_count <= MAX_DEAD_COMMITS;
 }
 
-export function getRepoStatus(
-  repo: GitHubRepo,
-  nowMs: number = Date.now()
-): RepoStatus {
+export function getRepoStatus(repo: GitHubRepo): RepoStatus {
   if (repo.fork) return "fork";
-  if (isDeadRepo(repo, undefined, nowMs)) return "dead";
+  if (isDeadRepo(repo)) return "dead";
   return "alive";
 }
 
@@ -157,6 +157,7 @@ export function toBuriedRepo(
     0,
     Math.floor((nowMs - safePushedMs) / MS_PER_DAY)
   );
+  const commitCount = repo.commit_count ?? 0;
 
   return {
     id: repo.id,
@@ -173,11 +174,12 @@ export function toBuriedRepo(
     pushed_at: pushedIso,
     homepage: repo.homepage,
     topics: repo.topics ?? [],
+    commitCount,
     bornYear,
     diedYear,
     lifespanDays,
     daysSinceLastPush,
-    epitaph: getEpitaph(repo, lifespanDays),
+    epitaph: getEpitaph(repo, commitCount),
   };
 }
 
@@ -320,7 +322,7 @@ export function buildGraveyardData(
   );
 
   const allBuried = ownedNonForks
-    .filter((repo) => isDeadRepo(repo, user.login, nowMs))
+    .filter((repo) => isDeadRepo(repo, user.login))
     .map((repo) => toBuriedRepo(repo, nowMs));
 
   const stats = computeStats(allBuried, ownedNonForks.length);

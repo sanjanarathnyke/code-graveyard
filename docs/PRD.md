@@ -13,7 +13,7 @@ A fun, shareable site showing a developer's abandoned projects.
 - States: loading, not found, rate limited, no dead repos
 
 ## Dead repo rule
-Public, owned by the user, not a fork, and `pushed_at` older than 365 days.
+Public, owned by the user, not a fork, and commit count `<= 5`.
 
 ## Out of scope
 Login, database, adoption, candles, private repos, image download.

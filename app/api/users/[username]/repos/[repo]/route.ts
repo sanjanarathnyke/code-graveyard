@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { getGitHubRepo, GitHubError } from "@/lib/github";
+import { getGitHubRepoWithCommits, GitHubError } from "@/lib/github";
 import { getRepoStatus } from "@/lib/graveyard";
 
 export async function GET(
@@ -10,7 +10,7 @@ export async function GET(
   const { username, repo: repoName } = await context.params;
 
   try {
-    const repo = await getGitHubRepo(username, repoName);
+    const repo = await getGitHubRepoWithCommits(username, repoName);
     const status = getRepoStatus(repo);
 
     return NextResponse.json({

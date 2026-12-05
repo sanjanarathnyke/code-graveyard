@@ -62,12 +62,15 @@ export interface GitHubRepo {
   license: { name: string; spdx_id: string | null } | null;
   default_branch: string;
   owner: GitHubRepoOwner;
+  commit_count?: number;
 }
 
 const GITHUB_API_BASE = "https://api.github.com";
 const MAX_REPO_PAGES = 3;
 const REPOS_PER_PAGE = 100;
 const REVALIDATE_SECONDS = 3600;
+const COMMIT_FETCH_CONCURRENCY = 8;
+const MAX_UNAUTH_COMMIT_CHECKS = 45;
 
 const USERNAME_REGEX =
   /^(?!.*--)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/;
@@ -105,35 +108,10 @@ function parseResetHeader(headers: Headers): number | undefined {
   return Number.isFinite(parsed) ? parsed * 1000 : undefined;
 }
 
-async function githubFetch<T>(path: string, notFoundMessage: string): Promise<T> {
-  const url = `${GITHUB_API_BASE}${path}`;
-
-  let res: Response;
-  try {
-    res = await fetch(url, {
-      headers: getGitHubHeaders(),
-      next: { revalidate: REVALIDATE_SECONDS },
-    });
-  } catch {
-    throw new GitHubError(
-      "UPSTREAM_ERROR",
-      502,
-      "Could not reach GitHub right now. Please try again in a moment."
-    );
-  }
-
-  if (res.ok) {
-    try {
-      return (await res.json()) as T;
-    } catch {
-      throw new GitHubError(
-        "UPSTREAM_ERROR",
-        502,
-        "Received an unexpected response from GitHub."
-      );
-    }
-  }
-
+async function throwIfRateLimitedOrError(
+  res: Response,
+  notFoundMessage: string
+): Promise<never> {
   const remaining = res.headers.get("x-ratelimit-remaining");
   const resetAt = parseResetHeader(res.headers);
 
@@ -172,6 +150,91 @@ async function githubFetch<T>(path: string, notFoundMessage: string): Promise<T>
     "UPSTREAM_ERROR",
     502,
     `GitHub returned an unexpected status (${res.status}).`
+  );
+}
+
+async function githubFetch<T>(path: string, notFoundMessage: string): Promise<T> {
+  const url = `${GITHUB_API_BASE}${path}`;
+
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      headers: getGitHubHeaders(),
+      next: { revalidate: REVALIDATE_SECONDS },
+    });
+  } catch {
+    throw new GitHubError(
+      "UPSTREAM_ERROR",
+      502,
+      "Could not reach GitHub right now. Please try again in a moment."
+    );
+  }
+
+  if (res.ok) {
+    try {
+      return (await res.json()) as T;
+    } catch {
+      throw new GitHubError(
+        "UPSTREAM_ERROR",
+        502,
+        "Received an unexpected response from GitHub."
+      );
+    }
+  }
+
+  return throwIfRateLimitedOrError(res, notFoundMessage);
+}
+
+export async function getGitHubRepoCommitCount(
+  owner: string,
+  repo: string
+): Promise<number> {
+  const url = `${GITHUB_API_BASE}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/commits?per_page=1`;
+
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      headers: getGitHubHeaders(),
+      next: { revalidate: REVALIDATE_SECONDS },
+    });
+  } catch {
+    throw new GitHubError(
+      "UPSTREAM_ERROR",
+      502,
+      "Could not reach GitHub right now. Please try again in a moment."
+    );
+  }
+
+  // GitHub returns 409 Conflict for empty repositories (0 commits)
+  if (res.status === 409) {
+    return 0;
+  }
+
+  if (res.ok) {
+    const linkHeader = res.headers.get("link");
+    if (linkHeader) {
+      const lastMatch = linkHeader.match(
+        /[?&]page=(\d+)[^>]*>;\s*rel="last"/i
+      );
+      if (lastMatch) {
+        const parsed = Number.parseInt(lastMatch[1], 10);
+        if (Number.isFinite(parsed)) {
+          return parsed;
+        }
+      }
+    }
+
+    try {
+      const commits = (await res.json()) as unknown;
+      return Array.isArray(commits) ? commits.length : 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  return throwIfRateLimitedOrError(
+    res,
+    `Could not read commits for "${owner}/${repo}".`
   );
 }
 
@@ -221,6 +284,48 @@ export async function getGitHubUserRepos(
   return allRepos;
 }
 
+export async function getGitHubUserReposWithCommits(
+  username: string
+): Promise<GitHubRepo[]> {
+  const repos = await getGitHubUserRepos(username);
+  const hasToken = Boolean(process.env.GITHUB_TOKEN?.trim());
+
+  const ownedNonForks = repos.filter(
+    (repo) =>
+      !repo.private &&
+      !repo.fork &&
+      (!repo.owner?.login ||
+        repo.owner.login.toLowerCase() === username.trim().toLowerCase())
+  );
+
+  const targets = hasToken
+    ? ownedNonForks
+    : ownedNonForks.slice(0, MAX_UNAUTH_COMMIT_CHECKS);
+
+  const countMap = new Map<number, number>();
+  let cursor = 0;
+
+  async function worker() {
+    while (cursor < targets.length) {
+      const idx = cursor++;
+      const repo = targets[idx];
+      const ownerLogin = repo.owner?.login ?? username.trim();
+      const count = await getGitHubRepoCommitCount(ownerLogin, repo.name);
+      countMap.set(repo.id, count);
+    }
+  }
+
+  const workerCount = Math.min(COMMIT_FETCH_CONCURRENCY, targets.length);
+  await Promise.all(Array.from({ length: workerCount }, () => worker()));
+
+  return repos.map((repo) => {
+    const commitCount = countMap.get(repo.id);
+    return commitCount !== undefined
+      ? { ...repo, commit_count: commitCount }
+      : repo;
+  });
+}
+
 export async function getGitHubRepo(
   owner: string,
   repo: string
@@ -248,4 +353,23 @@ export async function getGitHubRepo(
     `/repos/${encodeURIComponent(cleanOwner)}/${encodeURIComponent(cleanRepo)}`,
     `Could not find public repository "${cleanOwner}/${cleanRepo}".`
   );
+}
+
+export async function getGitHubRepoWithCommits(
+  owner: string,
+  repo: string
+): Promise<GitHubRepo> {
+  const repoData = await getGitHubRepo(owner, repo);
+  if (repoData.fork) {
+    return repoData;
+  }
+
+  const commitCount = await getGitHubRepoCommitCount(
+    repoData.owner.login,
+    repoData.name
+  );
+  return {
+    ...repoData,
+    commit_count: commitCount,
+  };
 }

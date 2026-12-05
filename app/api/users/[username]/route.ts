@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import {
   getGitHubUser,
-  getGitHubUserRepos,
+  getGitHubUserReposWithCommits,
   GitHubError,
 } from "@/lib/github";
 import { buildGraveyardData } from "@/lib/graveyard";
@@ -18,7 +18,7 @@ export async function GET(
   try {
     const [user, repos] = await Promise.all([
       getGitHubUser(username),
-      getGitHubUserRepos(username),
+      getGitHubUserReposWithCommits(username),
     ]);
 
     const { buried, stats } = buildGraveyardData(user, repos, { sort, lang });
