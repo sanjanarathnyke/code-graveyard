@@ -14,16 +14,15 @@ export const metadata: Metadata = {
 };
 
 const CONTACT_EMAIL = "sanjanarathnayake692@gmail.com";
-const LAST_UPDATED = "December 5, 2026";
+const LAST_UPDATED = "5 December 2026";
 
-const TERMS = [
-  'Code Graveyard is a free, just-for-fun project, provided "as is".',
+const TERMS_AFTER_SOURCE = [
   '"Dead" simply means a public, non-fork repository has 5 or fewer commits. It is not a judgement of the project or the developer.',
   "Data comes directly from GitHub's public API and may be incomplete or out of date.",
-  "Do not use the site to harass others, scrape data, or overload the service.",
+  "Do not use the site to harass others, scrape data or overload the service.",
   "All repositories belong to their respective owners and remain governed by their own licenses.",
   "Code Graveyard is not affiliated with or endorsed by GitHub.",
-  "We may update, change, or discontinue the service at any time.",
+  "We may update, change or discontinue the service at any time.",
 ];
 
 export default function TermsOfUsePage() {
@@ -72,7 +71,39 @@ export default function TermsOfUsePage() {
           </header>
 
           <ul className="mt-8 space-y-4 font-gothic-body text-base leading-relaxed text-foreground/90 sm:text-lg">
-            {TERMS.map((item) => (
+            <li className="flex items-start gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-1.5 shrink-0 text-xs text-purple-300"
+              >
+                ✦
+              </span>
+              <span>
+                Code Graveyard is a free, open-source hobby project, provided
+                &quot;as is&quot;.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-1.5 shrink-0 text-xs text-purple-300"
+              >
+                ✦
+              </span>
+              <span>
+                The source code is available on{" "}
+                <a
+                  href="https://github.com/sanjanarathnyke/code-graveyard"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-moss underline decoration-moss/50 underline-offset-4 transition-colors hover:text-moon"
+                >
+                  GitHub
+                </a>{" "}
+                under the MIT License.
+              </span>
+            </li>
+            {TERMS_AFTER_SOURCE.map((item) => (
               <li key={item} className="flex items-start gap-3">
                 <span
                   aria-hidden="true"
