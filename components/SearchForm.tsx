@@ -37,7 +37,6 @@ export function SearchForm({
   const [error, setError] = useState<string | null>(null);
   const [isDelaying, setIsDelaying] = useState(false);
   const [isPending, startTransition] = useTransition();
-  const [smokeLabel, setSmokeLabel] = useState("Unsealing the crypt...");
   const navTimerRef = useRef<number | null>(null);
 
   const submitting = isDelaying || isPending;
@@ -73,22 +72,11 @@ export function SearchForm({
     }
 
     setError(null);
-    setSmokeLabel(
-      result.kind === "repo"
-        ? `Unearthing ${result.repo}...`
-        : `Unsealing @${result.username}'s crypt...`
-    );
     setIsDelaying(true);
 
     if (navTimerRef.current !== null) {
       window.clearTimeout(navTimerRef.current);
     }
-
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const smokeDelayMs = prefersReducedMotion ? 50 : 580;
 
     navTimerRef.current = window.setTimeout(() => {
       navTimerRef.current = null;
@@ -96,7 +84,7 @@ export function SearchForm({
         router.push(result.route);
       });
       setIsDelaying(false);
-    }, smokeDelayMs);
+    }, 700);
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -106,7 +94,7 @@ export function SearchForm({
 
   return (
     <div className={compact ? "w-full max-w-md" : "w-full max-w-xl"}>
-      <DiggingSmokeOverlay active={submitting} label={smokeLabel} />
+      <DiggingSmokeOverlay active={submitting} />
 
       <form onSubmit={handleSubmit} noValidate className="w-full">
         <label

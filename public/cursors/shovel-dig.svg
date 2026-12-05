@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <!-- D-grip handle (bottom-right) -->
+  <path
+    d="M23.5 22.5 L27.5 23.5 C29.2 24 29.5 26 28.2 27.3 L27.3 28.2 C26 29.5 24 29.2 23.5 27.5 L22.5 23.5 Z"
+    fill="#525c69"
+    stroke="#0b0f14"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M24.6 24.4 L26.9 25.1 C27.5 25.3 27.6 26.1 27.1 26.6 L26.6 27.1 C26.1 27.6 25.3 27.5 25.1 26.9 L24.4 24.6 Z"
+    fill="#0b0f14"
+  />
+
+  <!-- Weathered wooden shaft -->
+  <path
+    d="M12.5 14.5 L14.5 12.5 L24.8 22.8 L22.8 24.8 Z"
+    fill="#c28e59"
+    stroke="#0b0f14"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Arcane violet iron collar -->
+  <path
+    d="M11.2 13.8 L13.8 11.2 L16.2 13.6 L13.6 16.2 Z"
+    fill="#b57bee"
+    stroke="#110c24"
+    stroke-width="1.4"
+    stroke-linejoin="round"
+  />
+
+  <!-- Moonlit-gold spade blade for clickable/hover state -->
+  <path
+    d="M2 2 L11.5 4.2 C13.5 4.7 14.5 6.8 13.8 8.8 L12.8 11.8 L11.8 12.8 L8.8 13.8 C6.8 14.5 4.7 13.5 4.2 11.5 Z"
+    fill="#f2e9c9"
+    stroke="#0b0f14"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+  />
+  <!-- Blade shadow half + bright center glint -->
+  <path
+    d="M2.6 2.6 L11.8 11.8 L8.8 13.4 C6.9 14 5.1 13.1 4.6 11.2 Z"
+    fill="#cfc194"
+  />
+  <path
+    d="M3.5 3.5 L11.2 11.2"
+    stroke="#ffffff"
+    stroke-opacity="0.85"
+    stroke-width="1.2"
+    stroke-linecap="round"
+  />
+</svg>

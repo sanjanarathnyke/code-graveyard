@@ -6,13 +6,13 @@ Moonlit graveyard: dark, foggy, a bit funny. Not horror or gore.
 ## Colours
 | Use | Hex |
 |---|---|
-| Background | `#0B0F14` |
-| Surface | `#151B23` |
-| Stone | `#8B949E` |
-| Stone dark | `#3D444D` |
-| Text | `#E6EDF3` |
-| Moon (accent) | `#F2E9C9` |
-| Moss (resurrect/links) | `#7BA05B` |
+| Background | `#110C24` |
+| Surface | `#1B1436` |
+| Stone | `#ABA2CC` |
+| Stone dark | `#3A2D63` |
+| Text | `#F2EEFF` |
+| Moon (accent) | `#FFF1B8` |
+| Arcane Violet (resurrect/links) | `#B57BEE` |
 
 ## Fonts (Google Fonts via next/font)
 - Logo: `Pirata One`

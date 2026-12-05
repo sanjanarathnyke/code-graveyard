@@ -191,7 +191,7 @@ export function GraveyardControls({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -6, scale: 0.97 }}
                     transition={{ type: "spring", stiffness: 280, damping: 24 }}
-                    className="absolute top-full right-0 z-30 mt-2 w-56 overflow-hidden rounded-xl border border-moon/35 bg-[#0f141c]/95 p-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.75)] backdrop-blur-md"
+                    className="absolute top-full right-0 z-30 mt-2 w-56 overflow-hidden rounded-xl border border-moon/35 bg-[#150f2c]/95 p-1.5 shadow-[0_18px_40px_rgba(7,4,18,0.82)] backdrop-blur-md"
                   >
                     {SORT_OPTIONS.map((option) => {
                       const active = option.value === sort;

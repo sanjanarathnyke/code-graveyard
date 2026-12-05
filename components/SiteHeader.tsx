@@ -1,21 +1,13 @@
 import Link from "next/link";
-import { SearchForm } from "./SearchForm";
+import { GothicHeaderCarousel } from "./GothicHeaderCarousel";
 
-interface SiteHeaderProps {
-  showSearch?: boolean;
-  initialSearch?: string;
-}
-
-export function SiteHeader({
-  showSearch = true,
-  initialSearch = "",
-}: SiteHeaderProps) {
+export function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-stone-dark/70 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pr-48">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pr-52">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2.5 self-start pr-36 font-logo text-2xl tracking-wide text-moon transition-opacity hover:opacity-95 sm:pr-0 sm:text-3xl"
+          className="group inline-flex items-center gap-2.5 self-start pr-44 font-logo text-2xl tracking-wide text-moon transition-opacity hover:opacity-95 sm:pr-0 sm:text-3xl"
         >
           <svg
             aria-hidden="true"
@@ -27,7 +19,7 @@ export function SiteHeader({
               d="M4 31V13C4 7.5 8.5 3 14 3C19.5 3 24 7.5 24 13V31H4Z"
               stroke="currentColor"
               strokeWidth="1.8"
-              fill="#151b23"
+              fill="#1b1436"
             />
             <path
               d="M14 9V19M10.5 12.5H17.5"
@@ -37,7 +29,7 @@ export function SiteHeader({
             />
             <path
               d="M2 31.5H26"
-              stroke="#7ba05b"
+              stroke="#b57bee"
               strokeWidth="2.2"
               strokeLinecap="round"
             />
@@ -45,7 +37,7 @@ export function SiteHeader({
           <span>Code Graveyard</span>
         </Link>
 
-        {showSearch && <SearchForm compact initialValue={initialSearch} />}
+        <GothicHeaderCarousel />
       </div>
     </header>
   );

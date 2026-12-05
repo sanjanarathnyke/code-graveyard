@@ -99,9 +99,9 @@ export function RepoMemorial({
                 x2="0"
                 y2="1"
               >
-                <stop offset="0%" stopColor="#525c69" />
-                <stop offset="48%" stopColor="#3d444d" />
-                <stop offset="100%" stopColor="#2a313a" />
+                <stop offset="0%" stopColor="#635790" />
+                <stop offset="48%" stopColor="#433969" />
+                <stop offset="100%" stopColor="#282147" />
               </linearGradient>
               <linearGradient
                 id="memorial-stone-inner"
@@ -110,50 +110,50 @@ export function RepoMemorial({
                 x2="0"
                 y2="1"
               >
-                <stop offset="0%" stopColor="#1b212a" />
-                <stop offset="100%" stopColor="#242c37" />
+                <stop offset="0%" stopColor="#19132e" />
+                <stop offset="100%" stopColor="#241c44" />
               </linearGradient>
             </defs>
 
-            {/* Left grass tufts peeking from behind base */}
+            {/* Left twilight foliage tufts peeking from behind base */}
             <path
               d="M54 650 L10 630 L40 626 L6 592 L48 608 L30 558 L66 610 Z"
-              fill="#5f8444"
+              fill="#4b3578"
             />
             <path
               d="M50 656 L4 650 L36 634 L18 612 L58 626 Z"
-              fill="#7ba05b"
+              fill="#7b52b8"
             />
 
-            {/* Right grass tufts peeking from behind base */}
+            {/* Right twilight foliage tufts peeking from behind base */}
             <path
               d="M546 650 L590 630 L560 626 L594 592 L552 608 L570 558 L534 610 Z"
-              fill="#5f8444"
+              fill="#4b3578"
             />
             <path
               d="M550 656 L596 650 L564 634 L582 612 L542 626 Z"
-              fill="#7ba05b"
+              fill="#7b52b8"
             />
 
             {/* 3D chunky right-side slab depth shadow */}
             <path
               d="M312 12 C406 12 448 56 456 112 C516 120 562 136 568 164 L550 618 L528 618 L546 164 C540 138 494 124 436 116 C428 60 386 16 292 16 Z"
-              fill="#141920"
+              fill="#110b22"
             />
 
             {/* Front stepped-shoulder stone slab (wide shoulders x=36..548) */}
             <path
               d="M292 12 C386 12 428 56 436 112 C494 120 542 136 548 164 L530 620 L54 620 L36 164 C42 136 90 120 148 112 C156 56 198 12 292 12 Z"
               fill="url(#memorial-stone-outer)"
-              stroke="#6a7585"
-              strokeOpacity="0.4"
+              stroke="#9a8bd4"
+              strokeOpacity="0.45"
               strokeWidth="2"
             />
 
             {/* Recessed inner shadow rim */}
             <path
               d="M292 32 C370 32 406 70 414 126 C468 134 514 148 520 174 L506 600 L78 600 L64 174 C70 148 116 134 170 126 C178 70 214 32 292 32 Z"
-              fill="#11161d"
+              fill="#110c24"
             />
 
             {/* Recessed inner carved face (x=70..516 at shoulder, 82..504 at base) */}
@@ -165,8 +165,8 @@ export function RepoMemorial({
             {/* Heavy trapezoid stone base / plinth */}
             <path
               d="M42 616 L542 616 L572 664 L20 664 Z"
-              fill="#151b23"
-              stroke="#3d444d"
+              fill="#150f2a"
+              stroke="#4c3d7a"
               strokeWidth="2"
               strokeLinejoin="round"
             />
@@ -175,8 +175,8 @@ export function RepoMemorial({
               y1="619"
               x2="534"
               y2="619"
-              stroke="#8b949e"
-              strokeOpacity="0.35"
+              stroke="#c084fc"
+              strokeOpacity="0.42"
               strokeWidth="2"
             />
           </svg>

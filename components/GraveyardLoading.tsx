@@ -28,14 +28,14 @@ export function GraveyardLoadingSkeleton() {
             >
               <path
                 d="M116 10 C150 10 168 32 172 58 C192 62 212 70 214 84 L204 250 L28 250 L18 84 C20 70 40 62 60 58 C64 32 82 10 116 10 Z"
-                fill="#1d242e"
-                stroke="#3d444d"
+                fill="#241c44"
+                stroke="#4c3d7a"
                 strokeWidth="1.5"
               />
               <path
                 d="M22 248 L212 248 L226 270 L10 270 Z"
-                fill="#151b23"
-                stroke="#3d444d"
+                fill="#16102c"
+                stroke="#4c3d7a"
                 strokeWidth="1.5"
               />
             </svg>
@@ -59,14 +59,14 @@ export function RepoLoadingSkeleton() {
         >
           <path
             d="M292 12 C386 12 428 56 436 112 C494 120 542 136 548 164 L530 620 L54 620 L36 164 C42 136 90 120 148 112 C156 56 198 12 292 12 Z"
-            fill="#1d242e"
-            stroke="#3d444d"
+            fill="#241c44"
+            stroke="#4c3d7a"
             strokeWidth="2"
           />
           <path
             d="M42 616 L542 616 L572 664 L20 664 Z"
-            fill="#151b23"
-            stroke="#3d444d"
+            fill="#16102c"
+            stroke="#4c3d7a"
             strokeWidth="2"
           />
         </svg>

@@ -11,7 +11,7 @@ export function GothicAudioPlayer() {
   const fadeFrameRef = useRef<number | null>(null);
   const unlockCleanupRef = useRef<(() => void) | null>(null);
 
-  // Always default to ON mode when the site opens
+  // Always default to active mode when the site opens
   const [isEnabled, setIsEnabled] = useState(true);
   const [isActuallyPlaying, setIsActuallyPlaying] = useState(false);
 
@@ -86,7 +86,6 @@ export function GothicAudioPlayer() {
     if (isEnabled && isActuallyPlaying) {
       stopAudio();
     } else if (isEnabled && !isActuallyPlaying) {
-      // Browser blocked initial autoplay before interaction; clicking plays immediately
       void startAudio();
     } else {
       void startAudio();
@@ -142,13 +141,21 @@ export function GothicAudioPlayer() {
 
     const attachUnlockListeners = () => {
       if (unlockCleanupRef.current) return;
-      const events = ["pointerdown", "mousedown", "keydown", "touchstart", "click"] as const;
+      const events = [
+        "pointerdown",
+        "mousedown",
+        "keydown",
+        "touchstart",
+        "click",
+      ] as const;
       for (const evt of events) {
         window.addEventListener(evt, handleFirstGesture, { capture: true });
       }
       unlockCleanupRef.current = () => {
         for (const evt of events) {
-          window.removeEventListener(evt, handleFirstGesture, { capture: true });
+          window.removeEventListener(evt, handleFirstGesture, {
+            capture: true,
+          });
         }
       };
     };
@@ -190,75 +197,82 @@ export function GothicAudioPlayer() {
         aria-pressed={isEnabled}
         aria-label={
           isEnabled
-            ? "Mute graveyard ambience music"
-            : "Play graveyard ambience music"
+            ? "Silence Abyssal Echoes"
+            : "Awaken Abyssal Echoes"
         }
         title={
-          isEnabled && isActuallyPlaying
-            ? "Silence Crypt Audio"
-            : isEnabled
-              ? "Click to Awaken Crypt Audio"
-              : "Awaken Crypt Audio (Graveyard Reflections)"
-        }
-        className={`group relative flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-full border px-3.5 py-2 backdrop-blur-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moon ${
           isEnabled
-            ? "border-moon/55 bg-surface/90 text-moon shadow-[0_0_24px_rgba(242,233,201,0.18)]"
-            : "border-stone-dark/90 bg-surface/85 text-stone hover:border-moon/45 hover:text-foreground shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+            ? "Click to seal the sound into silence"
+            : "Click to unleash the Abyssal Echoes"
+        }
+        className={`group relative flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-full border px-4 py-2 backdrop-blur-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400 ${
+          isEnabled
+            ? "border-purple-500/65 bg-[#1a1236]/90 text-moon shadow-[0_0_26px_rgba(168,85,247,0.34)] hover:border-moon/65"
+            : "border-stone-dark/90 bg-surface/85 text-stone shadow-[0_8px_24px_rgba(7,4,18,0.55)] hover:border-purple-500/55 hover:text-foreground"
         }`}
       >
-        {/* Subtle inner moonlit sheen */}
+        {/* Subtle violet top ember sheen */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-moon/45 to-transparent"
+          className={`pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent to-transparent ${
+            isEnabled ? "via-purple-400/80" : "via-stone/35"
+          }`}
         />
 
-        {/* Soft pulse if browser is waiting for first gesture to start audio */}
+        {/* Soft arcane pulse when waiting for browser gesture */}
         {isEnabled && !isActuallyPlaying && (
           <span
             aria-hidden="true"
-            className="animate-ping-slow pointer-events-none absolute inset-0 rounded-full border border-moon/30"
+            className="animate-ping-slow pointer-events-none absolute inset-0 rounded-full border border-purple-400/40"
           />
         )}
 
-        {/* Gothic lantern / cathedral bell crest SVG */}
+        {/* Mini horned demonic skull sigil */}
         <span className="relative flex h-5 w-5 items-center justify-center">
           <svg
             aria-hidden="true"
-            viewBox="0 0 24 24"
+            viewBox="0 0 28 24"
             fill="none"
-            className={`h-4 w-4 transition-colors ${
-              isEnabled ? "text-moon" : "text-stone group-hover:text-moon/80"
-            }`}
+            className="h-5 w-5"
           >
+            {/* Curved horns */}
             <path
-              d="M12 2.5C8.8 4.4 7 7.2 7 11.2V15.5L5.2 17.5H18.8L17 15.5V11.2C17 7.2 15.2 4.4 12 2.5Z"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M10 17.5C10.3 19 11.1 20 12 20C12.9 20 13.7 19 14 17.5"
-              stroke="currentColor"
+              d="M7 10 C3 8 2 4 4 2 C5 5 7 6.5 10 7"
+              stroke={isEnabled ? "#c084fc" : "#7c72a0"}
               strokeWidth="1.6"
               strokeLinecap="round"
             />
-            {isEnabled ? (
-              <path
-                d="M12 8.2C13 9.7 13.3 11 12.6 12.2C12.3 12.7 11.7 12.7 11.4 12.2C10.7 11 11 9.7 12 8.2Z"
-                fill="currentColor"
-              />
-            ) : (
-              <path
-                d="M4.5 4.5L19.5 19.5"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-            )}
+            <path
+              d="M21 10 C25 8 26 4 24 2 C23 5 21 6.5 18 7"
+              stroke={isEnabled ? "#c084fc" : "#7c72a0"}
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            {/* Skull */}
+            <path
+              d="M14 5 C9.2 5 7 8.8 7 13 C7 15.6 8.3 17.6 10 18.8 L10.5 22 H17.5 L18 18.8 C19.7 17.6 21 15.6 21 13 C21 8.8 18.8 5 14 5 Z"
+              fill="#150f2c"
+              stroke={isEnabled ? "#fff1b8" : "#7c72a0"}
+              strokeOpacity={isEnabled ? 0.9 : 0.7}
+              strokeWidth="1.3"
+            />
+            {/* Glowing arcane violet eyes when active, hollow dark when silenced */}
+            <circle
+              cx="11.4"
+              cy="12.8"
+              r="1.4"
+              fill={isEnabled ? "#d8b4fe" : "#3a2d63"}
+            />
+            <circle
+              cx="16.6"
+              cy="12.8"
+              r="1.4"
+              fill={isEnabled ? "#d8b4fe" : "#3a2d63"}
+            />
           </svg>
         </span>
 
-        {/* Gothic organ-pipe animated bars */}
+        {/* Arcane violet equalizer bars */}
         <span
           aria-hidden="true"
           className="flex h-3.5 items-end gap-[2.5px]"
@@ -266,7 +280,7 @@ export function GothicAudioPlayer() {
           <span
             className={`w-[2px] rounded-full transition-all ${
               isEnabled
-                ? "animate-crypt-bar-1 bg-moss"
+                ? "animate-crypt-bar-1 bg-purple-400"
                 : "h-1 bg-stone-dark"
             }`}
           />
@@ -274,30 +288,25 @@ export function GothicAudioPlayer() {
             className={`w-[2px] rounded-full transition-all ${
               isEnabled
                 ? "animate-crypt-bar-2 bg-moon"
-                : "h-2 bg-stone-dark"
+                : "h-1.5 bg-stone-dark"
             }`}
           />
           <span
             className={`w-[2px] rounded-full transition-all ${
               isEnabled
-                ? "animate-crypt-bar-3 bg-moss"
-                : "h-1.5 bg-stone-dark"
+                ? "animate-crypt-bar-3 bg-fuchsia-400"
+                : "h-1 bg-stone-dark"
             }`}
           />
         </span>
 
-        {/* Thematic gothic text label */}
-        <span className="flex items-center gap-1.5 font-heading text-[11px] font-semibold tracking-[0.14em] uppercase sm:text-xs">
-          <span>Crypt Audio</span>
-          <span
-            className={`rounded px-1.5 py-0.5 text-[9px] tracking-[0.18em] ${
-              isEnabled
-                ? "bg-moss/25 text-moss border border-moss/40"
-                : "bg-background/70 text-stone border border-stone-dark"
-            }`}
-          >
-            {isEnabled ? "ON" : "OFF"}
-          </span>
+        {/* Pure demonic-vibe label — no ON/OFF pill */}
+        <span
+          className={`font-heading text-[11px] font-semibold tracking-[0.16em] uppercase sm:text-xs ${
+            isEnabled ? "text-moon" : "text-stone"
+          }`}
+        >
+          {isEnabled ? "Abyssal Echoes" : "Sealed Silence"}
         </span>
       </motion.button>
     </div>

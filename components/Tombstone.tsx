@@ -49,9 +49,9 @@ export function Tombstone({ username, repo, index }: TombstoneProps) {
               x2="0"
               y2="1"
             >
-              <stop offset="0%" stopColor="#525c69" />
-              <stop offset="48%" stopColor="#3d444d" />
-              <stop offset="100%" stopColor="#2a313a" />
+              <stop offset="0%" stopColor="#635790" />
+              <stop offset="48%" stopColor="#433969" />
+              <stop offset="100%" stopColor="#282147" />
             </linearGradient>
             <linearGradient
               id={`stone-inner-${repo.id}`}
@@ -60,50 +60,50 @@ export function Tombstone({ username, repo, index }: TombstoneProps) {
               x2="0"
               y2="1"
             >
-              <stop offset="0%" stopColor="#1d232c" />
-              <stop offset="100%" stopColor="#262e39" />
+              <stop offset="0%" stopColor="#1b1533" />
+              <stop offset="100%" stopColor="#261e47" />
             </linearGradient>
           </defs>
 
-          {/* Left grass tufts peeking from behind base */}
+          {/* Left twilight grass tufts peeking from behind base */}
           <path
             d="M32 266 L6 254 L24 252 L4 234 L28 242 L18 220 L38 246 Z"
-            fill="#5f8444"
+            fill="#4b3578"
           />
           <path
             d="M30 268 L2 266 L22 256 L10 246 L34 254 Z"
-            fill="#7ba05b"
+            fill="#7b52b8"
           />
 
-          {/* Right grass tufts peeking from behind base */}
+          {/* Right twilight grass tufts peeking from behind base */}
           <path
             d="M206 266 L234 254 L216 252 L236 234 L212 242 L222 222 L202 246 Z"
-            fill="#5f8444"
+            fill="#4b3578"
           />
           <path
             d="M208 268 L238 266 L218 256 L230 246 L204 254 Z"
-            fill="#7ba05b"
+            fill="#7b52b8"
           />
 
           {/* 3D chunky stone side depth (right edge shadow) */}
           <path
             d="M126 10 C162 10 180 32 184 58 C206 62 224 70 226 84 L214 250 L200 250 L212 84 C210 71 192 64 172 60 C168 34 150 12 116 12 Z"
-            fill="#141920"
+            fill="#120c24"
           />
 
           {/* Front stepped-shoulder stone slab (widened for generous text room) */}
           <path
             d="M116 10 C150 10 168 32 172 58 C192 62 212 70 214 84 L204 250 L28 250 L18 84 C20 70 40 62 60 58 C64 32 82 10 116 10 Z"
             fill={`url(#stone-outer-${repo.id})`}
-            stroke="#6a7585"
-            strokeOpacity="0.4"
+            stroke="#9a8bd4"
+            strokeOpacity="0.45"
             strokeWidth="1.5"
           />
 
           {/* Recessed inner shadow rim (top/left carve depth) */}
           <path
             d="M116 22 C143 22 158 40 162 66 C180 70 197 77 199 89 L191 240 L41 240 L33 89 C35 77 52 70 70 66 C74 40 89 22 116 22 Z"
-            fill="#12171e"
+            fill="#120d26"
           />
 
           {/* Recessed inner carved face (x=36..196 at shoulder, 41..191 at base) */}
@@ -115,8 +115,8 @@ export function Tombstone({ username, repo, index }: TombstoneProps) {
           {/* Chunky trapezoid stone base / plinth */}
           <path
             d="M22 248 L212 248 L226 270 L10 270 Z"
-            fill="#151b23"
-            stroke="#3d444d"
+            fill="#16102c"
+            stroke="#4c3d7a"
             strokeWidth="1.5"
             strokeLinejoin="round"
           />
@@ -125,8 +125,8 @@ export function Tombstone({ username, repo, index }: TombstoneProps) {
             y1="250"
             x2="208"
             y2="250"
-            stroke="#8b949e"
-            strokeOpacity="0.35"
+            stroke="#c084fc"
+            strokeOpacity="0.4"
             strokeWidth="1.5"
           />
         </svg>
