@@ -10,6 +10,7 @@ A playful, gothic, shareable web app that turns any developer's abandoned public
 [![Next.js](https://img.shields.io/badge/Next.js-16-1b1436?style=for-the-badge&logo=nextdotjs&logoColor=fff1b8)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-1b1436?style=for-the-badge&logo=typescript&logoColor=fff1b8)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-1b1436?style=for-the-badge&logo=tailwindcss&logoColor=fff1b8)](https://tailwindcss.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1b1436?style=for-the-badge&labelColor=3a2d63&color=b57bee)](./LICENSE)
 
 <br />
 
@@ -144,5 +145,11 @@ public/
 ## 🌐 Live Deployment
 
 Visit the live app at **[https://code-graveyard-five.vercel.app/](https://code-graveyard-five.vercel.app/)**.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
 
 *Not affiliated with or endorsed by GitHub.*

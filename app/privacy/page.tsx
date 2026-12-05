@@ -14,15 +14,12 @@ export const metadata: Metadata = {
 };
 
 const CONTACT_EMAIL = "sanjanarathnayake692@gmail.com";
-const LAST_UPDATED = "December 5, 2026";
+const LAST_UPDATED = "5 December 2026";
 
 const POINTS = [
-  "We show public GitHub data for the username you enter: profile details and public repositories.",
+  "We show public GitHub data for the username you enter: profile details and public repositories. We do not use any private repositories.",
   "We have no user accounts and no database of our own.",
-  "GitHub API responses are cached for up to 1 hour.",
-  "Our host, Vercel, may log standard technical data such as IP address and browser type.",
-  "Audio preferences stay in your browser and are never sent to our servers.",
-  "We do not sell data, run ad trackers, or send marketing emails.",
+  "The site is hosted on Vercel.",
 ];
 
 export default function PrivacyPolicyPage() {
@@ -90,7 +87,38 @@ export default function PrivacyPolicyPage() {
                 ✦
               </span>
               <span>
-                Want your username blocked or have a question? Email{" "}
+                Background music is a free track from{" "}
+                <a
+                  href="https://pixabay.com/music/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-moss underline decoration-moss/50 underline-offset-4 transition-colors hover:text-moon"
+                >
+                  pixabay.com
+                </a>
+                , included in the site.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-1.5 shrink-0 text-xs text-purple-300"
+              >
+                ✦
+              </span>
+              <span>
+                We do not sell data, run ad trackers or send marketing emails.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-1.5 shrink-0 text-xs text-purple-300"
+              >
+                ✦
+              </span>
+              <span>
+                Want your username removed or have a question? Email{" "}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="font-semibold text-moss underline decoration-moss/50 underline-offset-4 transition-colors hover:text-moon"
