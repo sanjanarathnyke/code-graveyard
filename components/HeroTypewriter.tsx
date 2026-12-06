@@ -60,7 +60,7 @@ export function HeroTypewriter() {
       aria-label={`${LINE_ONE} ${LINE_TWO}`}
     >
       {/* Reserve vertical space so typing causes zero layout shift */}
-      <p className="min-h-[3.5rem] font-heading text-lg tracking-wide text-foreground sm:min-h-[3.75rem] sm:text-xl">
+      <p className="min-h-[3.5rem] font-heading text-lg font-semibold tracking-wide text-foreground sm:min-h-[3.75rem] sm:text-xl">
         <span>{typedOne}</span>
         {cursorOnFirst && (
           <span
@@ -70,7 +70,7 @@ export function HeroTypewriter() {
         )}
       </p>
 
-      <p className="mt-2 min-h-[3rem] max-w-md font-gothic-body text-base font-medium leading-relaxed text-stone sm:min-h-[3.25rem] sm:text-lg">
+      <p className="mt-2 min-h-[3rem] max-w-md font-sans text-sm font-normal leading-relaxed text-stone sm:min-h-[3.25rem] sm:text-base">
         <span>{typedTwo}</span>
         {!cursorOnFirst && (
           <span

@@ -226,7 +226,7 @@ async function GraveyardContent({
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 sm:justify-start">
-              <h1 className="font-heading text-2xl font-bold tracking-wide text-moon drop-shadow-[0_2px_12px_rgba(242,233,201,0.16)] sm:text-3xl">
+              <h1 className="font-logo text-3xl tracking-wide text-moon drop-shadow-[0_2px_14px_rgba(255,241,184,0.2)] sm:text-4xl">
                 {user.name
                   ? `${user.name}'s Graveyard`
                   : `@${user.login}'s Graveyard`}
@@ -235,7 +235,7 @@ async function GraveyardContent({
                 href={user.html_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-moss/35 bg-moss/10 px-2.5 py-0.5 font-gothic-body text-base font-semibold text-moss transition-colors hover:border-moon/45 hover:text-moon"
+                className="inline-flex items-center gap-1 rounded-full border border-moss/40 bg-moss/15 px-3 py-0.5 font-sans text-sm font-semibold text-moon transition-colors hover:border-moon/60 hover:text-white"
               >
                 <span>@{user.login}</span>
                 <span aria-hidden="true" className="text-xs">
@@ -244,8 +244,8 @@ async function GraveyardContent({
               </a>
             </div>
 
-            <p className="mt-2 max-w-2xl font-heading text-xs tracking-wider leading-relaxed text-foreground/90 sm:text-sm">
-              &ldquo;{keeperInscription}&rdquo;
+            <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-foreground/90 sm:text-base">
+              {keeperInscription}
             </p>
 
             <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-[11px] tracking-wider uppercase sm:justify-start">

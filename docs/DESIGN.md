@@ -15,8 +15,9 @@ Moonlit graveyard: dark, foggy, a bit funny. Not horror or gore.
 | Arcane Violet (resurrect/links) | `#B57BEE` |
 
 ## Fonts (Google Fonts via next/font)
-- Logo: `Pirata One`
-- Headings, tombstone names, body and inputs: `Cinzel`
+- Logo & display titles: `Pirata One`
+- Section headings & buttons: `Cinzel`
+- Body, repo names & inputs: `Inter`
 
 ## Components
 - Tombstone: rounded top, stone gradient, repo name, years, language, "RIP"

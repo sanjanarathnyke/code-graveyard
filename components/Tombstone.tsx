@@ -158,11 +158,11 @@ export function Tombstone({ username, repo, index }: TombstoneProps) {
 
           {/* Repo name & years */}
           <div className="my-1.5 flex w-full flex-col items-center sm:my-2">
-            <h3 className="line-clamp-3 w-full break-words [overflow-wrap:anywhere] font-heading text-[11px] font-bold leading-snug text-foreground transition-colors group-hover:text-moon sm:text-sm">
+            <h3 className="line-clamp-3 w-full break-words [overflow-wrap:anywhere] font-sans text-xs font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-moon sm:text-[15px]">
               {repo.name}
             </h3>
 
-            <p className="mt-1 text-[10px] font-semibold tracking-widest text-moon/80 sm:mt-1.5 sm:text-[11px]">
+            <p className="mt-1 font-sans text-[11px] font-semibold tracking-wider text-moon/90 sm:mt-1.5 sm:text-xs">
               {yearRange}
             </p>
 
@@ -177,8 +177,8 @@ export function Tombstone({ username, repo, index }: TombstoneProps) {
           </div>
 
           {/* Compact carved metadata line */}
-          <div className="flex flex-wrap items-center justify-center text-[10px] font-semibold tracking-wider text-foreground/90 sm:text-[11px]">
-            <span className="truncate max-w-full">{repo.language ?? "Unknown"}</span>
+          <div className="flex flex-wrap items-center justify-center font-sans text-[11px] font-semibold tracking-wide text-stone sm:text-xs">
+            <span className="max-w-full truncate">{repo.language ?? "Unknown"}</span>
           </div>
         </div>
       </Link>

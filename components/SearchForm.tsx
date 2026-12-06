@@ -154,8 +154,8 @@ export function SearchForm({
               spellCheck={false}
               aria-invalid={Boolean(error)}
               aria-describedby={error ? "search-error-msg" : undefined}
-              className={`min-w-0 flex-1 bg-transparent font-gothic-body font-medium tracking-wide text-foreground placeholder:text-stone/70 focus:outline-none ${
-                compact ? "px-2 py-1.5 text-base" : "px-2 py-2 text-lg sm:px-2.5 sm:text-xl"
+              className={`min-w-0 flex-1 bg-transparent font-sans font-medium text-foreground placeholder:text-stone/75 focus:outline-none ${
+                compact ? "px-2 py-1.5 text-sm" : "px-2 py-2 text-base sm:px-2.5 sm:text-base"
               }`}
             />
           </div>

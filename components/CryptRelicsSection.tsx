@@ -151,7 +151,7 @@ export function CryptRelicsSection({
             <span>Chronicle of the Tomb</span>
           </h3>
 
-          <div className="mt-3.5 space-y-3.5 font-gothic-body text-base leading-relaxed text-foreground/90 sm:text-lg">
+          <div className="mt-3.5 space-y-3.5 font-sans text-sm leading-relaxed text-foreground/95 sm:text-base">
             <p>{chronicle.aboutStatement}</p>
             <p className="text-moon/90">{chronicle.filesStatement}</p>
           </div>

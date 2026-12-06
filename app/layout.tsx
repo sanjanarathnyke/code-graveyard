@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cinzel, Cormorant_Garamond, Pirata_One } from "next/font/google";
+import { Cinzel, Inter, Pirata_One } from "next/font/google";
 import { FloatingGhosts } from "@/components/FloatingGhosts";
 import { GothicAudioPlayer } from "@/components/GothicAudioPlayer";
 import { GraveyardBackground } from "@/components/GraveyardBackground";
@@ -20,8 +20,8 @@ const cinzel = Cinzel({
   display: "swap",
 });
 
-const cormorantGaramond = Cormorant_Garamond({
-  variable: "--font-cormorant-garamond",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
@@ -52,9 +52,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${pirataOne.variable} ${cinzel.variable} ${cormorantGaramond.variable} h-full antialiased`}
+      className={`${pirataOne.variable} ${cinzel.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="relative min-h-full flex flex-col bg-background text-foreground font-heading">
+      <body className="relative min-h-full flex flex-col bg-background text-foreground font-sans">
         <GraveyardBackground />
         <FloatingGhosts />
         <MotionProvider>
